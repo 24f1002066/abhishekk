@@ -1,6 +1,6 @@
 # Abhishek Kumar · Portfolio
 
-Personal portfolio of **Abhishek Kumar**, BS Data Science student at IIT Madras and B.Sc. Mathematics undergraduate, open to data research internships.
+Personal portfolio of **Abhishek Yadav**, BS Data Science student at IIT Madras and B.Sc. Mathematics undergraduate, open to data research internships.
 
 **Live site:** https://24f1002066.github.io/abhishekk
 
