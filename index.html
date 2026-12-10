@@ -10,8 +10,8 @@
 <meta name="description" content="Abhishek Kumar: Data Science student at IIT Madras and Mathematics undergraduate, open to data research internships.">
 <meta property="og:title" content="Abhishek Kumar · Data Science @ IIT Madras">
 <meta property="og:description" content="Data science, mathematics and web apps. Open to data research internships.">
-<meta property="og:image" content="https://24f1002066.github.io/abhishekk/thumb.png">
-<meta property="og:url" content="https://24f1002066.github.io/abhishekk">
+<meta property="og:image" content="https://24f1002066.github.io/thumb.png">
+<meta property="og:url" content="https://24f1002066.github.io/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{if(!sessionStorage.getItem('akIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},4500)}}catch(e){}</script>
@@ -89,20 +89,36 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .cring.lab circle{stroke:#ffcda5;stroke-dasharray:2 4}
 .cring.lab path{opacity:0}
 .cring.lab span{opacity:1}
-.kbtn{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:34px;cursor:pointer}
+.nact{display:flex;align-items:center;gap:8px}
+.kbtn{display:inline-flex;align-items:center;gap:6px;height:42px;font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--soft);background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:99px;padding:0 14px;cursor:pointer;letter-spacing:.02em}
 .kbtn:hover{color:var(--ink);border-color:rgba(255,74,28,.5)}
 @media(max-width:760px){.kbtn{display:none}}
+.mnav{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:space-between;padding:110px max(6vw,24px) calc(28px + env(safe-area-inset-bottom,0px));background:rgba(7,8,11,.86);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav nav{display:flex;flex-direction:column}
+.mnav nav a{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font:800 clamp(28px,8vw,40px)/1.1 "Unbounded",sans-serif;letter-spacing:-.03em;color:var(--ink);opacity:0;transform:translateY(16px);transition:opacity .45s,transform .55s cubic-bezier(.2,.8,.2,1),color .2s}
+.mnav nav a small{font:600 13px "Noto Sans Devanagari","Instrument Sans",sans-serif;color:var(--acc2);letter-spacing:0}
+.mnav.open nav a{opacity:1;transform:none}
+.mnav.open nav a:nth-child(2){transition-delay:.05s}.mnav.open nav a:nth-child(3){transition-delay:.1s}.mnav.open nav a:nth-child(4){transition-delay:.15s}.mnav.open nav a:nth-child(5){transition-delay:.2s}
+.mnav nav a:active{color:var(--acc)}
+.mfoot{display:flex;flex-direction:column;gap:14px;opacity:0;transition:opacity .5s .25s}
+.mnav.open .mfoot{opacity:1}
+.mfoot .msoc{display:flex;gap:10px}
+.mfoot .msoc a{flex:1;display:grid;place-items:center;height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:600;font-size:14px;text-decoration:none}
+.mfoot .mmail{font-size:14px;color:var(--soft);text-decoration:none}
+html.lock,html.lock body{overflow:hidden}
+@media(min-width:761px){.mnav{display:none}}
 #cmdk{position:fixed;inset:0;z-index:150;display:none;place-items:start center;padding-top:14vh;background:rgba(4,5,7,.55);backdrop-filter:blur(6px)}
 #cmdk.open{display:grid}
 .cbox{width:min(560px,calc(100% - 32px));background:rgba(14,15,20,.92);border:1px solid rgba(255,255,255,.12);border-radius:18px;box-shadow:0 30px 80px -20px #000,0 0 0 1px rgba(255,74,28,.15);overflow:hidden;animation:pop .22s cubic-bezier(.2,.8,.2,1)}
 @keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}}
 .cbox input{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:16px "Instrument Sans",sans-serif;padding:18px 20px;outline:none}
 .clist{max-height:min(52vh,420px);overflow-y:auto;padding:8px}
-.ci{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer}
+.ci{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px;cursor:pointer}
 .ci small{margin-left:auto;font-size:12px;color:var(--soft)}
 .ci i{width:8px;height:8px;background:var(--acc);box-shadow:0 0 8px var(--acc);flex:none}
-.ci.sel{background:rgba(255,74,28,.12)}
-.cgrp{font-size:11px;font-weight:700;color:var(--soft);padding:10px 12px 4px}
+.ci.sel{background:rgba(255,74,28,.12);box-shadow:inset 2px 0 0 var(--acc)}
+.cgrp{font-size:11px;font-weight:700;color:var(--soft);padding:12px 14px 4px}
 .cfoot{display:flex;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font-size:12px;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){body::after{display:none}}
 @media (prefers-reduced-motion:reduce){.akm path{stroke-dashoffset:0!important}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -131,7 +147,8 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .logo:hover .akm path{animation-name:redraw}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes redraw{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
-.links{display:flex;flex-wrap:wrap;gap:2px}
+.links{display:flex;flex-wrap:wrap;gap:2px;position:absolute;left:50%;transform:translateX(-50%)}
+.nav .bar{position:relative}
 .links a{text-decoration:none;font-weight:500;color:var(--soft);padding:9px 14px;border-radius:99px;transition:color .2s,background .2s}
 .links a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
 .btn.sm{min-height:42px;padding:0 16px;font-size:15px}
@@ -141,28 +158,41 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .btn.ghost:hover{background:rgba(255,74,28,.18);box-shadow:0 10px 36px -12px rgba(255,74,28,.8)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;z-index:50;background:#14161c;border:1px solid rgba(255,74,28,.5);color:var(--ink);padding:12px 18px;border-radius:14px;font-weight:600;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
+.menu{display:none;position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0}
 .menu i{display:block;width:18px;height:2px;background:var(--ink);transition:transform .25s}
+.menu i:last-child{width:12px;margin-left:6px;transition:transform .3s,width .3s,margin .3s}
 .menu[aria-expanded=true] i:first-child{transform:translateY(4px) rotate(45deg)}
-.menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
+.menu[aria-expanded=true] i:last-child{width:18px;margin-left:0;transform:translateY(-4px) rotate(-45deg)}
 @media(max-width:760px){
 .nav{top:8px}
 .nav .bar{border-radius:24px;padding:8px 8px 8px 16px;gap:8px}
 .logo{margin-right:auto}
 .menu{display:inline-flex;order:2}
 .nav .rz{order:1}
-.links{order:3;flex-basis:100%;display:none;flex-direction:column;padding:6px 0 4px;border-top:1px solid var(--line);margin-top:4px}
-.links.open{display:flex}
-.links a{padding:12px 8px;font-size:16px;border-radius:12px}
+.links{display:none}
+.nact{gap:6px}
 }
 </style>
+<div class="mnav" id="mnav" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#journey">Journey<small>सफ़रनामा</small></a>
+    <a href="#work">Work<small>कर्म</small></a>
+    <a href="#skills">Skills<small>अस्त्र-शस्त्र</small></a>
+    <a href="#about">About<small>कोड से परे</small></a>
+    <a href="#contact">Contact<small>संपर्क</small></a>
+  </nav>
+  <div class="mfoot">
+    <div class="msoc"><a href="https://github.com/24f1002066" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/natkhaatbalak/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/natkhaatbalak/" target="_blank" rel="noopener">Instagram</a></div>
+    <a class="mmail" href="mailto:abhishek.kr2751@gmail.com">abhishek.kr2751@gmail.com</a>
+  </div>
+</div>
 <nav class="nav" aria-label="Main">
   <div class="bar">
     <a class="logo" href="#top" aria-label="Abhishek Kumar, back to top"><svg class="akm" viewBox="-6 -4 132 92" aria-hidden="true"><defs><linearGradient id="akg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="84"><stop offset="0" stop-color="#ffb38a"/><stop offset=".5" stop-color="#ff4a1c"/><stop offset="1" stop-color="#c72d08"/></linearGradient></defs><g stroke="url(#akg1)"><path pathLength="1" stroke-width="8" d="M15 77 C20 55 28 30 35 7"/><path pathLength="1" stroke-width="5" d="M35 7 C42 30 48 52 55 77"/><path pathLength="1" stroke-width="4" d="M55 77 C38 68 20 58 4 46 C30 43 52 43 72 44"/><path pathLength="1" stroke-width="8" d="M72 8 C72 30 72 55 72 79"/><path pathLength="1" stroke-width="5" d="M104 10 C93 22 83 33 73 44 C84 55 95 66 104 79"/></g></svg></a>
     <div class="links" id="links"><a href="#journey">Journey</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    <button class="kbtn" type="button" id="kbtn" aria-label="Open command menu">⌘K</button>
+    <div class="nact"><button class="kbtn" type="button" id="kbtn" aria-label="Open command menu">⌘K</button>
     <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
-    <a class="btn sm rz" href="#" target="_blank" rel="noopener"><svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a>
+    <a class="btn sm rz" href="#" target="_blank" rel="noopener"><svg class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a></div>
   </div>
 </nav>
 
@@ -205,20 +235,16 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .stats b{display:block;font:800 26px/1 "Unbounded",sans-serif}
 .stats span{font-size:14px;color:var(--soft)}
 @media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "s" "c";min-height:0}.sph{height:340px;min-height:0;margin:8px 0}.sph canvas{inset:0;width:100%;height:100%}}
-@media(max-width:520px){.sph{height:300px}.hud{font-size:12px;padding:6px 10px}.sph .hud b{font-size:13px}.hud.a{top:2%;right:0}.hud.b{bottom:2%;left:0}.tap{top:2%;left:0;font-size:12px}.ctas .btn{flex:1 1 100%}.stats{gap:12px 24px}.stats b{font-size:22px}.pill{font-size:13px}}
+@media(max-width:520px){.hero{padding-top:20px}.sph{height:min(96vw,380px);margin:4px calc(-1 * max(5vw,16px))}.ctas .btn{flex:1 1 100%}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.stats b{font-size:22px}.stats span{font-size:12px}.pill{font-size:13px}.lede{font-size:16px}.role{margin:16px 0 12px}}
 </style>
 <header class="band hero" id="top">
   <div class="wrap hgrid">
     <div class="ht">
       <span class="pill"><i></i>Open to data research internships</span>
       <h1 class="name" id="name" tabindex="0" aria-label="Abhishek Kumar"><span class="ln" aria-hidden="true"><span class="en"><span class="c" style="--i:0">A</span><span class="c" style="--i:1">b</span><span class="c" style="--i:2">h</span><span class="c" style="--i:3">i</span><span class="c" style="--i:4">s</span><span class="c" style="--i:5">h</span><span class="c" style="--i:6">e</span><span class="c" style="--i:7">k</span></span><span class="hi">अभिषेक</span></span><span class="ln l2" aria-hidden="true"><span class="en"><span class="c" style="--i:0">K</span><span class="c" style="--i:1">u</span><span class="c" style="--i:2">m</span><span class="c" style="--i:3">a</span><span class="c" style="--i:4">r</span></span><span class="hi">कुमार</span></span></h1>
-      <span class="hint" aria-hidden="true">Hover or tap my name</span>
     </div>
     <div class="sph" id="sphwrap">
       <canvas id="sphere" aria-label="Glowing particles that morph between a dotted portrait of Abhishek, a sigma sign, a neural network, a bar chart and code brackets" role="img"></canvas>
-      <div class="hud a"><span>Now rendering</span><b id="hmode">Abhishek</b></div>
-      <div class="hud b"><span>Shape</span><b id="hidx">1 / 5</b></div>
-      <span class="tap">Tap to morph · move to scatter</span>
     </div>
     <div class="hc">
       <p class="role" aria-live="polite">I'm a <span class="typed" id="typed">data scientist</span><span class="caret"></span></p>
@@ -287,11 +313,11 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .jd .st{display:inline-block;margin-top:12px;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
 .jd .st.ok{border-color:rgba(93,255,157,.4);color:#9dffc4}
 @media(max-width:860px){.jdet{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:640px){.axis,.lane{grid-template-columns:minmax(0,1fr);gap:6px}.axis .sp0{display:none}}
+@media(max-width:640px){.axis,.lane{grid-template-columns:minmax(0,1fr);gap:6px}.axis .sp0{display:none}.jd:not(.on){display:none}.jd.on{transform:none}.lane{padding:10px 8px}}
 </style>
 <section class="band jr" id="journey">
   <div class="wrap">
-    <div class="head"><h2 class="mph" tabindex="0" aria-label="Journey log"><span class="en" aria-hidden="true">Journey log</span><span class="hi" aria-hidden="true" lang="hi">सफ़रनामा</span></h2><p>Twelve years of learning on one time axis, from Navodaya to IIT Madras. Tap a row to read more.</p></div>
+    <div class="head"><h2 class="mph" tabindex="0" aria-label="Journey log"><span class="en" aria-hidden="true">Journey log</span><span class="hi" aria-hidden="true" lang="hi">सफ़रनामा</span></h2><p>Twelve years of learning on one time axis, from Navodaya to IIT Madras.</p></div>
     <div class="tl3 glass">
       <div class="axis"><span class="sp0"></span><div class="ticks" id="ticks"></div></div>
       <div class="lanes" id="lanes">
@@ -383,7 +409,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
         <button class="si" role="tab" aria-selected="false" aria-controls="sp2" id="si2" data-i="2"><small>Library web app · Live</small><b>The Study Villa</b><span class="bar"><i></i></span></button>
         <button class="si" role="tab" aria-selected="false" aria-controls="sp3" id="si3" data-i="3"><small>EdTech · Live</small><b>RankRush</b><span class="bar"><i></i></span></button>
       </div>
-      <div class="sviz"><canvas id="pviz" aria-hidden="true"></canvas><span class="hint2">Move to scatter</span></div>
+      <div class="sviz"><canvas id="pviz" aria-hidden="true"></canvas></div>
       <div class="sinfo">
         <div class="sp" id="sp0" role="tabpanel" aria-labelledby="si0">
           <span class="k">Machine learning · IIT Madras MLP project</span>
@@ -432,6 +458,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .el .sy{font:800 34px/1 "Unbounded",sans-serif;color:var(--ec);position:relative;letter-spacing:-.03em}
 .el .full{font-size:13px;font-weight:600;position:relative}
 .el.dim{opacity:.18;filter:grayscale(1)}
+@media(max-width:600px){.ptable{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}.el{aspect-ratio:1/1;padding:9px;border-radius:12px}.el .sy{font-size:24px}.el .full{font-size:11px;line-height:1.2}.el .nm{font-size:10px}.ftabs{flex-wrap:nowrap;overflow-x:auto;margin-left:-4px;padding:0 4px 4px}.ftabs button{flex:none}}
 .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:13px;color:var(--soft)}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{width:10px;height:10px;border-radius:3px;background:var(--ec)}
@@ -485,7 +512,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 .tout .p b{color:#9dffc4;font-weight:600}
 .tout .o{color:#c9ccd2}
 .tout .h{color:#ffd2a1}
-.tout.empty::after{content:"Type help to begin";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:rgba(255,255,255,.22);pointer-events:none}
+.tout.empty::after{content:none;position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:rgba(255,255,255,.22);pointer-events:none}
 .tout .cur{display:inline-block;width:9px;height:1.1em;background:var(--acc);vertical-align:-3px;animation:blink 1s steps(1) infinite}
 .tside{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:12px;font-family:"Instrument Sans",sans-serif}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}
@@ -507,7 +534,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
   <div class="wrap">
     <div class="head"><h2 class="mph" tabindex="0" aria-label="Beyond the code"><span class="en" aria-hidden="true">Beyond the code</span><span class="hi" aria-hidden="true" lang="hi">कोड से परे</span></h2><p>What keeps me steady when the model won't converge and the deadline won't move.</p></div>
     <div class="bpanel glass">
-      <div class="bviz"><canvas id="lotusc" aria-hidden="true"></canvas><span class="cap"><i></i>Bhakti · move to ripple</span></div>
+      <div class="bviz"><canvas id="lotusc" aria-hidden="true"></canvas></div>
       <div class="btxt">
         <span class="k">Devotion · ISKCON</span>
         <h3>Data by day,<br><em>devotion</em> at heart</h3>
@@ -640,7 +667,7 @@ footer a{text-decoration:none}
     }},
     {name: 'Code', draw: (c, w, h, m) => { c.font = `800 ${m * 0.42}px Unbounded, "Arial Black", sans-serif`; c.fillText('</>', w / 2, h / 2); }}
   ];
-  const PORTRAIT = ["", "0000000000000000000000000000000000000000000000000044433444", "0000000000000000000000000000000000000000000000005544544444544", "00000000000000000000000000000000000000004344554422455332124544", "000000000000000000000000000000000000055434233332322455522113443", "0000000000000000000000000000000000554554333211222412543532212443", "00000000000000000000000000000000442234432444311112211563322211232", "000000000000000000000000000000044334433222244322232111243222112222", "0000000000000000000000000000003345433333343255532454113223212223234", "0000000000000000000000000000311211146654335434453255542423411112213", "00000000000000000000000000031111114535554325425521356552223311222223", "00000000000000000000000000032245766666666632312541113543123332222232", "00000000000000000000000000533335521124311555211242111222211433221223", "00000000000000000000000004211135355555552125521112111132122232222222", "000000000000000000000000211113555434555422215511111111222111111112222", "000000000000000000000002111255552112333551111332111122122211111212222", "000000000000000000000022223555511244422355211112222111112111111111223", "0000000000000000000002222135455124344432352211111123322111111111111232", "00000000000000000000012222425622345335521122111111112221121112121112222", "000000000000000000002232222451222335532111111111111222332211211112221222", "0000000000000000000022212233122114531111111111111135544442211112122122222", "0000000000000000000012212211233111121211111111255665555444424313112122222", "000000000000000000002221111153211135666643445667776665554443251222222222", "000000000000000000005311111462231167778888777877776666555554222113212222", "0000000000000000000043111135512315777777787777777766665555553221122122122", "0000000000000000000433111155212327877777787777677776665555554322112222122", "0000000000000000000222112264112248877788877777777776665555555322111422221", "000000000000000000022221235431335878888877777777766665555555543222122222", "000000000000000000043212234552236777777777777777666655555555544222221222", "00000000000000000003222223354314777776677767777776665555555554322222222", "0000000000000000000321223223112577766667776777777776655555555432222214", "0000000000000000000311222222112676666677777777887777766655455442112313", "000000000000000000031111222211177666677778878888888888776544443211221", "000000000000000000052111221111486666778888888888888887888754444321112", "000000000000000000004111211111776667888998888888999886776664444321112", "000000000000000000003112221116766778899999988888998765422232244442112", "000000000000000000000312224257767788999998888888886654245655213443112", "000000000000000000000211221267676776776678888888876656789987542344112", "000000000000000000000211111466655554554566788888876668999988654335211", "000000000000000000000311112676546677788777788988766688987667765534311", "0000000000000000000003111158765688999988777889987657667412325665344113", "000000000000000000000011116776678999987667778887655659111621167643411665", "0000000000000000000000211177767898777514268777765443895127653567544117667", "0000000000000000000000211187767875211119968677766555688988766666654117589", "0000000000000000000000011287778751394137666677776554478877778876654127569", "0000000000000000000000011387788866899987776677875455456777788876654118759", "0000000000000000000099911477788778888888776677886235457777888877655218858", "0000000000000000000969981477777788888878877677898523456877788876655216886", "0000000000000000000978991477777888888888876678999751255788777776655217996", "0000000000000000000998995367778888888888886789999788636678877776655316998", "00000000000000000009989942677788888888888789989897699556688887766553149776", "00000000000000000009889952677778888888888799517991119846688888766553156666", "00000000000000000008898861677788888888888895115972199646788887765553145867", "0000000000000000000899878256668888888888878878988899657878888776555311566", "0000000000000000000998898256678888888888886799988986677877777776555216867", "0000000000000000000998899556678888888888888888878876666777777766555216887", "0000000000000000000098689826677788888888888778878976666666777766655315666", "000000000000000000009965891556788888888888778887788776655566777665531776", "00000000000000000000999768356677778888888888899989766787655567666553189", "000000000000000000000988996466777788788878899766656654345576676665541", "000000000000000000000999997266777787788778875567676656511588787665542", "000000000000000000000099989266777777877766446666566666545677887565543", "000000000000000000000009999556777777887611477799889855455676686555543", "000000000000000000000000000056777777887787655678788655666776565555544", "00000000000000000000000000005677777788779888888877777776677534555554", "00000000000000000000000000005677777778788878899877777666677323445553", "00000000000000000000000000000677777776688877888777766677776222335544", "0000000000000000000000000000057777776666788788777777777777422223554", "0000000000000000000000000000006777766554688888888876777776222224543", "000000000000000000000000000000677776554267888888887777777522222443", "000000000000000000000000000000067776533566888888888777676422222432", "000000000000000000000000000000066676424455688888888887665422322223", "000000000000000000000000000000005665452254578888888766755232222225", "000000000000000000000000000000006456551352567678767666542232211155", "000000000000000000000000000000009622542522556557666556434242211455", "000000000000000000000000000000000962224443535435555555322222113555", "0000000000000000000000000000000008871135424222443234241223321255555", "0000000000000000000000000000000008888112335311231144243333111555555", "0000000000000000000000000000000007888731125555555555454421125555555", "0000000000000000000000000000000007888875111145555544332221455555555", "00000000000000000000000000000000078888876521455544444432245555555555003", "000000000000000000000000000000000078888888866667777765555545655555554221245", "00000000000000000000000000000000007778888777877888876555545655555555445214343", "0000000000000000000000000000000013666666776666677777655555656666655544565523332", "000000000000000000000000000000023556666656776666777654444545555555443334422333222", "000000000000000000000000000000257756666665666665565443455455565554444334522233222222", "0000000000000000000000000003431664445565555556665444454444445444444444444123331111111223", "00000000000000000000000032233216633444455544444445544444344544444444333312233211111111112233", "00000000000000000000002222223213433344445554444444443333344433333333333222222111111111111112", "00000000000000000000222221222222333344444444444444443334444333333333332222222111111111111111", "00000000000000000222111111112211233333333333333333333333333333333333311222221111111111111111", "00000000000000111111111111111111122222222233333333333222222222222232111111111111111111111111", "00000000001111111111111111111111112222222222222222222222222222222221111111111111111111111111", "0000111100000000000000000000011000122222222222222222222222221122210001111", "111000000000000000000000000001110001111111111111111111111111111100001111", "00000000000000000000000000000011000011111111111111111111111111100001111"];
+  const PORTRAIT = ["", "0000000000000000000000000000000000000076555445", "0000000000000000000000000000000000007665444333445", "00000000000000000000000000000000006555444333333345", "000000000000000000000000000000007655555443333333346", "000000000000000000000000000000075333444433344333333334555", "00000000000000000000000000000006322222234334433333222333456", "000000000000000000000000000006542222223434333333333223334455", "0000000000000000000000000006544322222234543333233433233324566", "00000000000000000000000000545432222222344454433333333332223555", "000000000000000000000007752255433333223343444344333333323334446", "000000000000000000000006553135454454322244333333334333223333344", "0000000000000000000000043353233334543222244333333332332333433235", "0000000000000000000005432224333344333222234322223224433323433234", "0000000000000000000064333322333334443332223322222354233333332234", "00000000000000000000533333333334333333332233333335433323333322335", "00000000000000000000411112222244322222222222333343323233333442336", "00000000000000000000421111111222122223434323332222223233332352336", "00000000000000000797568899987411112234545554333234333233332343245", "0000000000000000088856788888885112334566566543344464223333334324", "0000000000000000078556765567789986875788667543355465333333345446", "000000000000000077655654456789998779667776544456545433333324554", "000000000000000076556544556788865456667777776666665543333323455", "000000000000000765665434556765442333456777777666656543333324566", "000000000000000766665344456533211111457777766666666643333235447", "0000000000000097677653455654311158868777876666667776532222444338", "0000000000000097787645555544157899875878877777788974223323435755", "00000000000009888876665553325677887545788888888753223333344346758", "00000000000009788877765642355556775447899998765322222333444333578", "00000000000098678877766634445556654568753112234573246643454211378", "00000000000087568777877645334565435443111122269832587643455332279", "00000000000077667767877654445554144211112342488325877643455543379", "00000000000077667767777665555552331111222333252158776653355545579", "00000000000066667766776665555412222222222232241488776654345455789", "00000000000066666776665555566211122222222344424987766654355444689", "00000000000066666766665555676112232222222223319987666664455434689", "00000000000065666666776556775112233222212134219977665665445543577", "00000000000065666666666556673112222211223453349976666665445544568", "00000000000066666666666556651122212212345533469876666665544533479", "00000000000066666666665566751122222497312321168877666666544553369", "00000000000076666666666666652122122699611222267877666666544454369", "00000000000076566766666776655111124889972123356666666666544454368", "00000000000076566766556666666211228888998223333456666666554444378", "000000000000765667665555556773122599989994222222345555666544445778", "000000000007766666655555556783212567665547322211235555666543445777", "00000000000776676665555556003322334531114888632212456666654443467778999", "0000000000087677765544555600053244443221688984211235555555444346777226899", "000000000087777776554444560005433323321487642231213444556533334677751132479", "0000000000777777776544446000004322222136432346232112455654333346777731444379", "00000000087777777666544570000053322332322248826873224555433333467777623333299", "000000008777887665544456000000043234433257977787754455553333334577677612333499", "000000003467677655444450000000043221135679888877754356543333334577667762111369", "0000000064336667765445600000000042121157557777766533565322333336776666671133489", "0000000877775246886445000000000043213211268766655544564333333336677666677211489999", "000000077778864235665000000000007432233387654434555466333332334567666666771115999998999999", "00000087666778874344600000068777654323355433213566556432232233456766666677611799998998999999999999", "0000007766777777753550007643554343232233333115676554542233233334666766667783188999689889999968867999", "000000766777777776420098452233334322112343126776544333223223333466676666778617899998999998997997999999", "0000077667777766665208874644654443123422333666553323223322233334567766687788158699999877788647637889999", "000007666777776665467543673465546422542233554333222333222323333456766677788912879998899988978998999889799", "0000076667777766544647546744555454265322334333332233322332333334567667777889126689678999999899799999986999", "00007666677776665457315467435554643443322333333333332232232233335677677778892178999789998997997999999957999", "000076666777766654655413221123345242234212333233322222222223333456777677788952599999998689989889999999995799", "00077666677776665467545336434432212333322321111112222222223333335677777777779278999999789988977999899899799999", "000776667777766654753477331134445213433223112211122222222233332346777777788886768114668888457247658888888888888", "007766667776666653335776544222123112312532222121122222222333322346777677777777777111147777477777777777777777777", "0076666777666655541777765553565444212212323234441122222223332222467776677777767671247777775765777777277777777777", "0766666666666555416777665475556554411222343555553112222333333222467766777777767745777777762653665677667777777777", "0766666666665554455525655777555554523111111666555211222233332223566676777777767727627766766777776765777777777777", "06666666666555544534424667755555555344333421576664112222333333334566777777777554676677777767677777736777656765547", "66666666665555544465443777724566555455444431127633111222333333223456776777777424777777777667577777665675376777777", "66666666655555544466466365111234224455544441112246411232233333222453564666666635666666666666566666666566666666666", "66565555555555441245666654342232231565555342234136621332223233222352156566666355666666666565666664666666663666556", "55555555555444434532565521233444451135555344335231665443222222222356256256643556666666666554666665666666445666666", "55555555554444444334343321141122563431233223434353166543222222222556214653145666665666655144455546666656666666666", "55555555554444422454441113263222654444431213333466125643222222225435544311234543544666566556665216665566666666666", "55555555544444455545532114354345555523443435412455521353222222244455421114555555555555555555555453155555555555555", "54555544444444323555534412454345555541111113431135533234222222235411111255555555544555552253444554555555555555555", "44445444444444332135335524454355555555435324322225553113322222334222113344555524435555555555554455555555555555555", "44444444444444344421135555554555555555545555543115555353421213533332212145555555545555555555555345545555555535555", "44444444443344333431124344334444444444444444444212444444131114111112144444444444444444444444444444444444412334444", "33333333222222233212321344312222244444444444444423444233331123222233232344444434444444443443444434444443424434444", "33333332222222231131133333323323133333333333333333333333331133222232232333333333333333333333333333332233333323333", "22222222222222221222112222212222222222222222222222122222222122222221221222222222222222222222222222111222221222222", "22222222222222212222222221112211222222211122222222122222222222222221222222222222222222221222212221122222222222222", "12222111111121122222222221112211122222222222222222112222222221122221111111221111122222222222211211121222222222222", "", "", ""];
   const RAMP = ' .:-=+*#%@';
   const lvCol = Array.from({length: 10}, (_, i) => { const k = i / 9; return `rgba(255,${Math.round(60 + 180 * k)},${Math.round(25 + 180 * k)},${(0.55 + 0.45 * k).toFixed(2)})`; });
   let cellH = 10, dustX0 = 0, dustX1 = 0, pxs = 0, pys = 0, pX0 = 0, pX1 = 0, sprites = [], spriteS = 10;
@@ -663,11 +690,12 @@ footer a{text-decoration:none}
   };
   const setPortrait = () => {
     const rows = PORTRAIT.length, colsN = Math.max(...PORTRAIT.map(l => l.length));
-    cellH = Math.min(H * (W < 520 ? 0.96 : 0.84) / rows, W * 0.96 / colsN);
+    const cr = cv.getBoundingClientRect(), vis = Math.max(200, Math.min(W, innerWidth - Math.max(0, cr.left) - 12));
+    cellH = Math.min(H * (W < 520 ? 0.96 : 0.84) / rows, vis * 0.94 / colsN);
     let hmin = 1e9, hmax = -1;
     PORTRAIT.slice(0, Math.floor(rows * 0.55)).forEach(l => { const a = l.search(/[1-9]/); if (a >= 0) { hmin = Math.min(hmin, a); hmax = Math.max(hmax, l.length - 1); } });
-    const headMid = hmax >= 0 ? (hmin + hmax + 1) / 2 : colsN / 2;
-    const cw = cellH, ox = W / 2 - headMid * cw, oy = (H - rows * cellH) / 2;
+    const headMid = hmax >= 0 ? ((hmin + hmax + 1) / 2 + colsN / 2) / 2 : colsN / 2;
+    const cw = cellH, ox = Math.min(W / 2, vis / 2) - headMid * cw, oy = (H - rows * cellH) / 2;
     pX0 = ox; pX1 = ox + colsN * cw;
     const dp = Math.min(window.devicePixelRatio || 1, 2), S = Math.ceil(cellH * 1.25);
     sprites = WARM.map((col, lv) => {
@@ -707,7 +735,7 @@ footer a{text-decoration:none}
     if (hudIdx) hudIdx.textContent = `${idx + 1} / ${shapes.length}`;
   };
   const build = () => {
-    N = 5400;
+    N = PORTRAIT.reduce((n, l) => n + (l.match(/[1-9]/g) || []).length, 0) + 200;
     parts = Array.from({length: N}, () => ({x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, tx: W / 2, ty: H / 2, lr: warmLv(), c: cols[Math.random() < 0.55 ? 0 : Math.floor(Math.random() * 4)], s: Math.random() < 0.12 ? 2.6 : 1.5, delay: 0}));
     setShape(shapeIdx);
   };
@@ -832,9 +860,12 @@ footer a{text-decoration:none}
   });
 
   // Mobile menu
-  const menu = document.getElementById('menu'), links = document.getElementById('links');
-  menu.addEventListener('click', () => { const o = links.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
-  links.addEventListener('click', e => { if (e.target.closest('a')) { links.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
+  const menu = document.getElementById('menu'), mnav = document.getElementById('mnav');
+  const setMenu = o => { mnav.classList.toggle('open', o); mnav.setAttribute('aria-hidden', !o); menu.setAttribute('aria-expanded', o); document.documentElement.classList.toggle('lock', o); };
+  menu.addEventListener('click', () => setMenu(!mnav.classList.contains('open')));
+  mnav.addEventListener('click', e => { if (e.target.closest('nav a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && mnav.classList.contains('open')) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 760 && mnav.classList.contains('open')) setMenu(false); });
 
   // Live dot lotus: rings of petals turning in opposite directions
   {
@@ -1130,7 +1161,7 @@ footer a{text-decoration:none}
       ['Gt', 'Git', 'wf'], ['Gh', 'GitHub', 'wf'], ['Jp', 'Jupyter', 'wf'], ['Kg', 'Kaggle', 'wf'], ['Lx', 'Linux', 'wf']];
     const grp = {ml: 'Data and ML', ma: 'Mathematics', web: 'Web', wf: 'Workflow'};
     const pt = document.getElementById('ptable');
-    pt.innerHTML = E.map(([sy, nm, g], i) => `<div class="el" data-g="${g}" style="--ec:${C[g]}"><span class="nm">${String(i + 1).padStart(2, '0')} · ${grp[g]}</span><span class="sy">${sy}</span><span class="full">${nm}</span></div>`).join('');
+    pt.innerHTML = E.map(([sy, nm, g], i) => `<div class="el" data-g="${g}" style="--ec:${C[g]}"><span class="nm">${i + 1}</span><span class="sy">${sy}</span><span class="full">${nm}</span></div>`).join('');
     const tabs = [...document.querySelectorAll('#ftabs button')];
     tabs.forEach(b => b.addEventListener('click', () => {
       tabs.forEach(t => t.setAttribute('aria-pressed', t === b));
@@ -1194,8 +1225,7 @@ footer a{text-decoration:none}
       const t = e.target;
       const l = labels.find(([sel]) => t.closest(sel));
       ring.classList.remove('big', 'lab'); lab.textContent = '';
-      if (l) { ring.classList.add('lab'); lab.textContent = l[1]; }
-      else if (t.closest('a,button,.mph,.lane,.el,.jd,input')) ring.classList.add('big');
+      if (l || t.closest('a,button,.mph,.lane,.el,.jd,input')) ring.classList.add('big');
     });
     const tc = document.getElementById('ctrail'), tx = tc.getContext('2d'), TP = [];
     let tw = 0, th = 0, lx2 = null, ly2 = null, running = false;
@@ -1257,7 +1287,7 @@ footer a{text-decoration:none}
       let g = '', html = '';
       shown.forEach((it, i) => {
         if (it.g !== g) { g = it.g; html += `<div class="cgrp">${esc(g)}</div>`; }
-        const inner = `<i></i>${esc(it.t)}${it.k ? `<small>${esc(it.k)}</small>` : (it.href ? '<small>↗</small>' : '')}`;
+        const inner = `${esc(it.t)}${it.k ? `<small>${esc(it.k)}</small>` : (it.href ? '<small>↗</small>' : '')}`;
         html += it.href ? `<a class="ci${i === sel ? ' sel' : ''}" role="option" data-i="${i}" href="${esc(it.href)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="ci${i === sel ? ' sel' : ''}" role="option" data-i="${i}">${inner}</div>`;
       });
       list.innerHTML = html || '<div class="cgrp">No matches</div>';
