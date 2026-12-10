@@ -2,7 +2,7 @@
 
 Personal portfolio of **Abhishek Yadav**, BS Data Science student at IIT Madras and B.Sc. Mathematics undergraduate, open to data research internships.
 
-**Live site:** https://24f1002066.github.io/
+**Live site:** https://24f1002066.github.io/abhishekk
 
 ## What's inside
 
