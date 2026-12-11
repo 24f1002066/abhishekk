@@ -566,6 +566,8 @@ html.lock,html.lock body{overflow:hidden}
 <style>
 .me .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:32px}
 .me .head p{color:var(--soft);max-width:40ch}
+.bpanel,.term{width:100%;justify-self:stretch;font-weight:400;letter-spacing:normal;line-height:1.6;text-align:left}
+.bpanel{font-family:"Instrument Sans",system-ui,sans-serif}
 .bpanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
 .bviz{position:relative;min-height:440px;border-right:1px solid var(--line);background:radial-gradient(circle at 50% 50%,rgba(255,110,50,.12),transparent 62%)}
 .bviz canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
@@ -630,11 +632,11 @@ html.lock,html.lock body{overflow:hidden}
 </style>
 <section class="band me" id="about">
   <div class="wrap">
-    <div class="head"><h2 class="mph" tabindex="0" aria-label="Beyond the code"><span class="en" aria-hidden="true">Beyond the code</span><span class="hi" aria-hidden="true" lang="hi">कोड से परे</span></h2</div>
+    <div class="head"><h2 class="mph" tabindex="0" aria-label="Beyond the code"><span class="en" aria-hidden="true">Beyond the code</span><span class="hi" aria-hidden="true" lang="hi">कोड से परे</span></h2></div>
     <div class="bpanel glass">
       <div class="bviz"><canvas id="lotusc" aria-hidden="true"></canvas><div class="japa" aria-hidden="true"><small>जप माला</small><b id="jcount">0</b><span>/ 108</span><em id="jround"></em></div><svg class="mantra" id="mantra" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="mring" d="M200,200 m-172,0 a172,172 0 1,1 344,0 a172,172 0 1,1 -344,0"/></defs><text><textPath href="#mring">हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे ॥ हरे राम हरे राम राम राम हरे हरे ॥ हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे ॥ हरे राम हरे राम राम राम हरे हरे ॥</textPath></text></svg></div>
       <div class="btxt">
-        <span class="k">Devotion · ISKCON</span>
+        <span class="k">Devotion</span>
         <h3>Data by day,<br><em>devotion</em> at heart</h3>
         <p>I'm a devotee associated with ISKCON. Bhakti is where I learn what no course can teach: discipline, gratitude, and doing work as service rather than for applause.</p>
         <blockquote class="gita"><p class="sa" lang="sa"><span class="w" style="--d:0">कर्मण्येवाधिकारस्ते</span> <span class="w" style="--d:1">मा</span> <span class="w" style="--d:2">फलेषु</span> <span class="w" style="--d:3">कदाचन</span></p><cite>Bhagavad Gita 2.47 · in my words: do the work well, let go of the fruits.</cite></blockquote>
