@@ -16,6 +16,8 @@
 <meta property="og:url" content="https://24f1002066.github.io/abhishekk/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07080b">
+<script>try{var akT=localStorage.getItem('ak-theme');document.documentElement.dataset.theme=akT==='light'?'light':'dark';if(akT==='light')document.querySelector('meta[name=theme-color]').content='#f5f3ef'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <script>document.documentElement.classList.add('js');try{if(!sessionStorage.getItem('akIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},4500)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,7 +213,7 @@ html.lock,html.lock body{overflow:clip}
   <div class="bar">
     <a class="logo" href="#top" aria-label="Abhishek Yadav, back to top"><svg class="akm" viewBox="-6 -4 132 92" aria-hidden="true"><defs><linearGradient id="akg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="84"><stop offset="0" stop-color="#ffb38a"/><stop offset=".5" stop-color="#ff4a1c"/><stop offset="1" stop-color="#c72d08"/></linearGradient></defs><g stroke="url(#akg1)"><path pathLength="1" stroke-width="8" d="M15 77 C20 55 28 30 35 7"/><path pathLength="1" stroke-width="5" d="M35 7 C42 30 48 52 55 77"/><path pathLength="1" stroke-width="4" d="M55 77 C38 68 20 58 4 46 C30 43 52 43 72 44"/><path pathLength="1" stroke-width="8" d="M72 8 C72 30 72 55 72 79"/><path pathLength="1" stroke-width="5" d="M104 10 C93 22 83 33 73 44 C84 55 95 66 104 79"/></g></svg></a>
     <div class="links" id="links"><a href="#journey">Journey</a><a href="#work">Work</a><a href="#code">Code</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div>
-    <div class="nact"><button class="kbtn" type="button" id="kbtn" aria-label="Open command menu">⌘K</button>
+    <div class="nact"><button class="thm" type="button" id="thm" aria-label="Switch to light theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6z"/></svg></button><button class="kbtn" type="button" id="kbtn" aria-label="Open command menu">⌘K</button>
     <button class="menu" type="button" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
     <a class="btn sm rz" href="#" target="_blank" rel="noopener"><svg aria-hidden="true" class="dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Resume</a></div>
   </div>
@@ -264,8 +266,7 @@ html.lock,html.lock body{overflow:clip}
     </div>
     <div class="sph" id="sphwrap" role="button" tabindex="0" aria-label="Morph the particles to the next shape">
       <canvas id="sphere" aria-label="Glowing particles in a hologram beam that morph between a dotted portrait of Abhishek, a turning 3D bell curve, a neural network, the Lorenz attractor and a 3D binary tree" role="img"></canvas>
-      <div class="hud a" aria-hidden="true">now rendering<b id="hmode">Abhishek</b></div>
-      <div class="hud b" aria-hidden="true"><span id="hidx">1 / 5</span><span class="dots" id="hdots"></span></div>
+      <div class="hud a" aria-hidden="true"><span id="hstate">now rendering</span><b id="hmode">Abhishek</b></div>
     </div>
     <div class="hc">
       <p class="lede">I study <b>data science at IIT Madras</b> and <b>mathematics at SBSSPSJ College</b>. I build machine learning projects in Python and web apps in Flask and Vue.</p>
@@ -908,11 +909,29 @@ body::before{content:none}
 .facts{flex-wrap:wrap}
 @media (max-width:640px){.sviz:has(.shots:not([hidden])){min-height:420px}.shots{inset:60px 14px 14px}}
 @media (prefers-reduced-motion:reduce){.shots a{transition:none}}
+
+/* light theme: the same tokens, re-set; the hero keeps the dark ones, since a hologram needs a dark room */
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f3ef;--bg-2:#ece9e4;--bg-3:#e7e3dd;--bg-4:#efebe6;--bg-5:#e3dfd8;--panel:#fffefc;--ink:#17181c;--ink-2:#1f2025;--soft:#5b5f68;--line:rgba(23,24,28,.13);--glass:rgba(23,24,28,.03);--white:#17181c;--slate:#c3bfb7;--grey-1:#8c9098;--grey-2:#686c75;--grey-3:#5a5e66;--grey-4:#51555d;--grey-5:#474b53;--grey-6:#3e4148;--grey-7:#363940;--grey-8:#2f3238;--grey-9:#2a2c31;--peach:#c2531c;--peach-2:#c2531c;--peach-3:#a94816;--amber:#b0541a;--amber-2:#b0541a;--acc2:#c93c12;--acc2b:#c93c12;--mint:#0d7442;--mint-soft:#0d7442;--ice:#2f62a3;--flame:#d0691a;--acc-hover:#e8441a}
+[data-theme="dark"]{color-scheme:dark;--bg:#07080b;--ink:#f2f0ee;--soft:#9a9fa8;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.035);--acc:#ff4a1c;--acc2:#ff8a5c;--ice:#cfe3ff;--acc-deep:#b72a06;--acc-hover:#ff5c32;--acc-mid:#ff6a3d;--acc-warm:#ff6e32;--acc2b:#ff8c5a;--amber:#ffb27a;--amber-2:#ffb38a;--bg-2:#0c0d12;--bg-3:#0e0f14;--bg-4:#090a0d;--bg-5:#040507;--black:#000000;--flame:#ff9a3c;--grey-1:#9ea3ad;--grey-2:#a4abb8;--grey-3:#c0c3c9;--grey-4:#c3c6cc;--grey-5:#c9ccd2;--grey-6:#d6d8dd;--grey-7:#d7d9de;--grey-8:#d9dbe0;--grey-9:#d9dce2;--ink-2:#f4f2f0;--mint:#5dff9d;--mint-soft:#9dffc4;--panel:#14161c;--peach:#ffcda5;--peach-2:#ffd2a1;--peach-3:#ffd2ad;--slate:#3a3d47;--white:#ffffff;--on-acc:#0b0b0b;--paper:#fbfaf8;--print-ink:#141414}
+.thm{display:inline-grid;place-items:center;width:42px;height:42px;padding:0;border-radius:99px;border:1px solid var(--line);background:none;color:var(--soft);cursor:pointer;transition:color .2s ease,border-color .2s ease}
+.thm:hover{color:var(--ink);border-color:color-mix(in srgb,var(--white) 24%,transparent)}
+.thm:active{transform:scale(.94)}
+.thm:focus-visible{outline:2px solid var(--acc);outline-offset:3px;transition:none}
+.thm svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.thm .moon{display:none}
+:root[data-theme="light"] .thm .sun{display:none}
+:root[data-theme="light"] .thm .moon{display:block}
+@media (prefers-reduced-motion:reduce){.thm{transition:none}.thm:active{transform:none}}
+:root[data-theme="light"] .scrub b{background:var(--acc)}
+
+#hstate{font-variant-numeric:tabular-nums}
 </style>
 <script>
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const canHover = matchMedia('(hover: hover)').matches;
+  // phones and low-power devices: draw the heavy canvases at lower resolution and 30 frames a second
+  const lite = !canHover || innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4 || !!(navigator.connection && navigator.connection.saveData);
 
   // Skills strip: one row of skills; each one brightens as it passes through the light at the centre.
   // Scrolling the page speeds it up and sets its direction; hovering pauses it.
@@ -968,7 +987,7 @@ body::before{content:none}
   // Particle morph: portrait -> Sigma -> neural net -> chart -> code
   const cv = document.getElementById('sphere');
   const ctx = cv.getContext('2d');
-  const hudMode = document.getElementById('hmode'), hudIdx = document.getElementById('hidx'), hudDots = document.getElementById('hdots');
+  const hudMode = document.getElementById('hmode'), hudState = document.getElementById('hstate');
   const shapes = [
     {name: 'Abhishek', ascii: true},
     {name: 'Statistics', d3: true, tilt: 0.42, gen: n => {
@@ -1032,12 +1051,29 @@ body::before{content:none}
       return out;
     }}
   ];
-  hudDots.innerHTML = shapes.map(() => '<i></i>').join('');
   const PORTRAIT = ["", "0000000000000000000000000000000000000076555445", "0000000000000000000000000000000000007665444333445", "00000000000000000000000000000000006555444333333345", "000000000000000000000000000000007655555443333333346", "000000000000000000000000000000075333444433344333333334555", "00000000000000000000000000000006322222234334433333222333456", "000000000000000000000000000006542222223434333333333223334455", "0000000000000000000000000006544322222234543333233433233324566", "00000000000000000000000000545432222222344454433333333332223555", "000000000000000000000007752255433333223343444344333333323334446", "000000000000000000000006553135454454322244333333334333223333344", "0000000000000000000000043353233334543222244333333332332333433235", "0000000000000000000005432224333344333222234322223224433323433234", "0000000000000000000064333322333334443332223322222354233333332234", "00000000000000000000533333333334333333332233333335433323333322335", "00000000000000000000411112222244322222222222333343323233333442336", "00000000000000000000421111111222122223434323332222223233332352336", "00000000000000000797568899987411112234545554333234333233332343245", "0000000000000000088856788888885112334566566543344464223333334324", "0000000000000000078556765567789986875788667543355465333333345446", "000000000000000077655654456789998779667776544456545433333324554", "000000000000000076556544556788865456667777776666665543333323455", "000000000000000765665434556765442333456777777666656543333324566", "000000000000000766665344456533211111457777766666666643333235447", "0000000000000097677653455654311158868777876666667776532222444338", "0000000000000097787645555544157899875878877777788974223323435755", "00000000000009888876665553325677887545788888888753223333344346758", "00000000000009788877765642355556775447899998765322222333444333578", "00000000000098678877766634445556654568753112234573246643454211378", "00000000000087568777877645334565435443111122269832587643455332279", "00000000000077667767877654445554144211112342488325877643455543379", "00000000000077667767777665555552331111222333252158776653355545579", "00000000000066667766776665555412222222222232241488776654345455789", "00000000000066666776665555566211122222222344424987766654355444689", "00000000000066666766665555676112232222222223319987666664455434689", "00000000000065666666776556775112233222212134219977665665445543577", "00000000000065666666666556673112222211223453349976666665445544568", "00000000000066666666666556651122212212345533469876666665544533479", "00000000000066666666665566751122222497312321168877666666544553369", "00000000000076666666666666652122122699611222267877666666544454369", "00000000000076566766666776655111124889972123356666666666544454368", "00000000000076566766556666666211228888998223333456666666554444378", "000000000000765667665555556773122599989994222222345555666544445778", "000000000007766666655555556783212567665547322211235555666543445777", "00000000000776676665555556003322334531114888632212456666654443467778999", "0000000000087677765544555600053244443221688984211235555555444346777226899", "000000000087777776554444560005433323321487642231213444556533334677751132479", "0000000000777777776544446000004322222136432346232112455654333346777731444379", "00000000087777777666544570000053322332322248826873224555433333467777623333299", "000000008777887665544456000000043234433257977787754455553333334577677612333499", "000000003467677655444450000000043221135679888877754356543333334577667762111369", "0000000064336667765445600000000042121157557777766533565322333336776666671133489", "0000000877775246886445000000000043213211268766655544564333333336677666677211489999", "000000077778864235665000000000007432233387654434555466333332334567666666771115999998999999", "00000087666778874344600000068777654323355433213566556432232233456766666677611799998998999999999999", "0000007766777777753550007643554343232233333115676554542233233334666766667783188999689889999968867999", "000000766777777776420098452233334322112343126776544333223223333466676666778617899998999998997997999999", "0000077667777766665208874644654443123422333666553323223322233334567766687788158699999877788647637889999", "000007666777776665467543673465546422542233554333222333222323333456766677788912879998899988978998999889799", "0000076667777766544647546744555454265322334333332233322332333334567667777889126689678999999899799999986999", "00007666677776665457315467435554643443322333333333332232232233335677677778892178999789998997997999999957999", "000076666777766654655413221123345242234212333233322222222223333456777677788952599999998689989889999999995799", "00077666677776665467545336434432212333322321111112222222223333335677777777779278999999789988977999899899799999", "000776667777766654753477331134445213433223112211122222222233332346777777788886768114668888457247658888888888888", "007766667776666653335776544222123112312532222121122222222333322346777677777777777111147777477777777777777777777", "0076666777666655541777765553565444212212323234441122222223332222467776677777767671247777775765777777277777777777", "0766666666666555416777665475556554411222343555553112222333333222467766777777767745777777762653665677667777777777", "0766666666665554455525655777555554523111111666555211222233332223566676777777767727627766766777776765777777777777", "06666666666555544534424667755555555344333421576664112222333333334566777777777554676677777767677777736777656765547", "66666666665555544465443777724566555455444431127633111222333333223456776777777424777777777667577777665675376777777", "66666666655555544466466365111234224455544441112246411232233333222453564666666635666666666666566666666566666666666", "66565555555555441245666654342232231565555342234136621332223233222352156566666355666666666565666664666666663666556", "55555555555444434532565521233444451135555344335231665443222222222356256256643556666666666554666665666666445666666", "55555555554444444334343321141122563431233223434353166543222222222556214653145666665666655144455546666656666666666", "55555555554444422454441113263222654444431213333466125643222222225435544311234543544666566556665216665566666666666", "55555555544444455545532114354345555523443435412455521353222222244455421114555555555555555555555453155555555555555", "54555544444444323555534412454345555541111113431135533234222222235411111255555555544555552253444554555555555555555", "44445444444444332135335524454355555555435324322225553113322222334222113344555524435555555555554455555555555555555", "44444444444444344421135555554555555555545555543115555353421213533332212145555555545555555555555345545555555535555", "44444444443344333431124344334444444444444444444212444444131114111112144444444444444444444444444444444444412334444", "33333333222222233212321344312222244444444444444423444233331123222233232344444434444444443443444434444443424434444", "33333332222222231131133333323323133333333333333333333333331133222232232333333333333333333333333333332233333323333", "22222222222222221222112222212222222222222222222222122222222122222221221222222222222222222222222222111222221222222", "22222222222222212222222221112211222222211122222222122222222222222221222222222222222222221222212221122222222222222", "12222111111121122222222221112211122222222222222222112222222221122221111111221111122222222222211211121222222222222", "", "", ""];
   let cellH = 10, pxs = 0, pys = 0, pX0 = 0, pX1 = 0;
   let W = 0, H = 0, dpr = 1, N = 0, parts = [], shapeIdx = 0, mx = -1e4, my = -1e4, timerShape = 0;
   const WSTOPS = [[70, 22, 12], [150, 40, 16], [255, 74, 28], [255, 140, 90], [255, 205, 165], [255, 240, 222]];
-  const WARM = Array.from({length: 10}, (_, i) => { const t = i / 9 * (WSTOPS.length - 1), a = Math.floor(t), f = t - a, A = WSTOPS[a], B = WSTOPS[Math.min(a + 1, WSTOPS.length - 1)]; return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * f)).join(',')})`; });
+  // light theme: the same ten steps, from faint to strong, darkening instead of brightening
+  const WSTOPS_L = [[240, 216, 204], [246, 176, 146], [255, 116, 66], [236, 74, 28], [176, 48, 15], [102, 27, 8]];
+  const mkPal = st => Array.from({length: 10}, (_, i) => { const t = i / 9 * (st.length - 1), a = Math.floor(t), f = t - a, A = st[a], B = st[Math.min(a + 1, st.length - 1)]; return `rgb(${A.map((v, k) => Math.round(v + (B[k] - v) * f)).join(',')})`; });
+  const WARMD = mkPal(WSTOPS);
+  // the printed hero in the light theme: deeper ink than the rest of the page
+  const WARMP = mkPal([[206, 140, 110], [214, 98, 58], [204, 58, 18], [158, 38, 10], [104, 24, 7], [52, 14, 6]]); // the hero stays dark in both themes, so the hologram keeps its own palette
+  const WARM = mkPal(document.documentElement.dataset.theme === 'light' ? WSTOPS_L : WSTOPS);
+  {
+    const btn = document.getElementById('thm'), meta = document.querySelector('meta[name=theme-color]');
+    const sync = () => { const light = document.documentElement.dataset.theme === 'light'; btn.setAttribute('aria-pressed', String(light)); btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); if (meta) meta.content = light ? '#f5f3ef' : '#07080b'; };
+    window.akSetTheme = t => {
+      document.documentElement.dataset.theme = t;
+      try { localStorage.setItem('ak-theme', t); } catch (e) {}
+      WARM.splice(0, 10, ...mkPal(t === 'light' ? WSTOPS_L : WSTOPS));
+      sync(); dispatchEvent(new Event('ak-theme'));
+    };
+    btn.addEventListener('click', () => window.akSetTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
+    sync();
+  }
   const warmLv = () => 3 + Math.floor(Math.random() ** 0.8 * 7);
   const sample = idx => {
     const off = document.createElement('canvas');
@@ -1073,10 +1109,22 @@ body::before{content:none}
   };
   const hud = idx => {
     hudMode.textContent = shapes[idx].name;
-    hudIdx.textContent = `${idx + 1} / ${shapes.length}`;
-    [...hudDots.children].forEach((d, k) => d.classList.toggle('on', k === idx));
+  };
+  // a render pass: the new shape resolves from top to bottom behind a scan line
+  const PASS = 78;
+  let passT = PASS, passTop = 0, passBot = 0, passX0 = 0, passX1 = 0;
+  const startPass = () => {
+    if (reduce || !parts.length) { passT = PASS; return; }
+    let y0 = 1e9, y1 = -1e9, x0 = 1e9, x1 = -1e9;
+    for (const p of parts) { if (p.dust) continue; if (p.ty < y0) y0 = p.ty; if (p.ty > y1) y1 = p.ty; if (p.tx < x0) x0 = p.tx; if (p.tx > x1) x1 = p.tx; }
+    if (y1 <= y0) return;
+    passTop = y0; passBot = y1; passX0 = x0; passX1 = x1; passT = 0;
+    for (const p of parts) p.delay = (p.dust ? 0 : ((p.ty - y0) / (y1 - y0)) * PASS * 0.9) + Math.random() * 5;
   };
   const setShape = idx => {
+    setShapeRaw(idx); startPass();
+  };
+  const setShapeRaw = idx => {
     shapeIdx = idx; hud(idx);
     if (shapes[idx].ascii) { setPortrait(); return; }
     parts.forEach(p => { p.dust = false; });
@@ -1108,8 +1156,12 @@ body::before{content:none}
     setShape(shapeIdx);
   };
   let t = 0;
+  // light theme: the portrait is printed, not projected; dark ink on paper, no beam and no glow
+  let LIGHT = document.documentElement.dataset.theme === 'light';
+  addEventListener('ak-theme', () => { LIGHT = document.documentElement.dataset.theme === 'light'; if (reduce) frame(); });
   function frame() {
     if (!W || !H) return;
+    const PAL = LIGHT ? WARMP : WARMD;
     ctx.clearRect(0, 0, W, H);
     if (shapes[shapeIdx].ascii) {
       const span = PORTRAIT.length * cellH, oy0 = (H - span) / 2;
@@ -1118,35 +1170,78 @@ body::before{content:none}
       pys += (((my > -1e3 ? my : H / 2) - H / 2) / H - pys) * 0.06;
       const paths = Array.from({length: 10}, () => new Path2D()), halos = Array.from({length: 10}, () => new Path2D());
       for (const p of parts) {
-        if (p.dust) { ctx.fillStyle = 'rgba(255,120,70,0.25)'; ctx.fillRect(p.x, p.y, 1.2, 1.2); continue; }
+        if (p.dust) { ctx.fillStyle = LIGHT ? 'rgba(140,36,10,0.3)' : 'rgba(255,120,70,0.25)'; ctx.fillRect(p.x, p.y, 1.2, 1.2); continue; }
         const boost = reduce ? 0 : Math.max(0, 1 - Math.abs(p.y - scanY) / 26);
-        const lv = Math.min(9, Math.round(p.lv + boost * 4)), k = lv / 9;
+        const tone = LIGHT ? Math.min(9, 11 - p.lv) : p.lv; // on paper the lit parts of the face are the lightest ink
+        const wait = passT < PASS && p.delay > 0; // not reached by the scan line yet: faint
+        const lv = wait ? 2 : Math.min(9, Math.round(tone + boost * 4)), k = wait ? 0.05 : lv / 9;
         const dz = (p.lv - 5) * cellH * 0.9, x = p.x + pxs * dz, y = p.y + pys * dz;
         const r = (0.2 + 0.3 * k) * cellH * (1 + boost * 0.3);
         paths[lv].moveTo(x + r, y); paths[lv].arc(x, y, r, 0, 6.2832);
         if (lv >= 6) { const R2 = r * 1.6; halos[lv].moveTo(x + R2, y); halos[lv].arc(x, y, R2, 0, 6.2832); }
       }
-      for (let lv = 6; lv < 10; lv++) { ctx.globalAlpha = 0.18; ctx.fillStyle = WARM[lv]; ctx.fill(halos[lv]); }
+      for (let lv = 6; lv < 10; lv++) { ctx.globalAlpha = LIGHT ? 0.14 : 0.18; ctx.fillStyle = PAL[lv]; ctx.fill(halos[lv]); }
       ctx.globalAlpha = 1;
-      for (let lv = 1; lv < 10; lv++) { ctx.fillStyle = WARM[lv]; ctx.fill(paths[lv]); }
+      for (let lv = 1; lv < 10; lv++) { ctx.fillStyle = PAL[lv]; ctx.fill(paths[lv]); }
       if (!reduce && scanY > oy0 && scanY < oy0 + span) {
         const gr = ctx.createLinearGradient(0, scanY - 20, 0, scanY + 20);
-        gr.addColorStop(0, 'rgba(255,140,90,0)'); gr.addColorStop(0.5, 'rgba(255,140,90,0.10)'); gr.addColorStop(1, 'rgba(255,140,90,0)');
+        const sc = LIGHT ? '236,74,28' : '255,140,90';
+        gr.addColorStop(0, `rgba(${sc},0)`); gr.addColorStop(0.5, `rgba(${sc},${LIGHT ? 0.07 : 0.10})`); gr.addColorStop(1, `rgba(${sc},0)`);
         ctx.fillStyle = gr; ctx.fillRect(pX0, scanY - 20, pX1 - pX0, 40);
       }
     } else {
-      for (const p of parts) { ctx.fillStyle = WARM[p.lr]; const z = shapes[shapeIdx].d3 ? 0.7 + p.lr * 0.07 : 1, ps = p.s * z; ctx.fillRect(p.x - ps / 2, p.y - ps / 2, ps, ps); }
+      const passing = passT < PASS;
+      for (const p of parts) { const wait = passing && p.delay > 0; ctx.fillStyle = PAL[wait ? 2 : p.lr]; const z = (shapes[shapeIdx].d3 ? 0.7 + p.lr * 0.07 : 1) * (wait ? 0.6 : 1), ps = p.s * z; ctx.fillRect(p.x - ps / 2, p.y - ps / 2, ps, ps); }
     }
-    holo();
+    // the render pass: a scan line at the front, and the label counting up
+    if (passT < PASS && passBot > passTop) {
+      const k = passT / PASS, fy = passTop + (passBot - passTop) * Math.min(1, k / 0.9), x0 = passX0 - 24, x1 = passX1 + 24, al = Math.min(1, (1 - k) * 4);
+      const lg = ctx.createLinearGradient(x0, 0, x1, 0), c = LIGHT ? '201,60,18' : '255,190,150';
+      lg.addColorStop(0, `rgba(${c},0)`); lg.addColorStop(0.2, `rgba(${c},${0.75 * al})`); lg.addColorStop(0.8, `rgba(${c},${0.75 * al})`); lg.addColorStop(1, `rgba(${c},0)`);
+      ctx.fillStyle = lg; ctx.fillRect(x0, fy - 0.75, x1 - x0, 1.5);
+      const band = ctx.createLinearGradient(0, fy - 26, 0, fy);
+      band.addColorStop(0, `rgba(${c},0)`); band.addColorStop(1, `rgba(${c},${(LIGHT ? 0.08 : 0.12) * al})`);
+      ctx.fillStyle = band; ctx.fillRect(passX0, fy - 26, passX1 - passX0, 26);
+    }
+    const st = passT < PASS ? `now rendering ${Math.round(passT / PASS * 100)}%` : 'rendered';
+    if (hudState.textContent !== st) hudState.textContent = st;
+    if (LIGHT) paper(); else holo();
   }
 
   // Hologram: light that exists only inside the projector's beam. The figure is masked by the beam's angle, glows
   // (bloom), is crossed by scanlines and a faint flicker; the beam itself is a soft volume with dust drifting through it.
   let hx = -1, flick = 0, glitchY = 0, glitchH = 0, glitchDx = 0, noise = 0;
+  let bloomAge = 99;
   const conic = typeof ctx.createConicGradient === 'function';
   const bl = document.createElement('canvas'), blx = bl.getContext('2d');
   const bm = document.createElement('canvas'), bmx = bm.getContext('2d');
   const motes = Array.from({length: 70}, () => ({u: Math.random() * 2 - 1, h: Math.random(), v: 0.0012 + Math.random() * 0.0028, s: Math.random() < 0.2 ? 1.6 : 1}));
+  // the printed version: edges fade into the paper like ink running thin, and a register line passes now and then
+  function paper() {
+    const portrait = !!shapes[shapeIdx].ascii;
+    const cx = portrait ? (pX0 + pX1) / 2 : W / 2, cy = H / 2, r = portrait ? Math.max(pX1 - pX0, PORTRAIT.length * cellH) * 0.6 : Math.min(W, H) * 0.58;
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-in';
+    const g = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r);
+    g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if (portrait) {
+      // the print thins out towards its lower edge and the right margin instead of stopping on a line
+      const span = PORTRAIT.length * cellH, oy0 = (H - span) / 2, b0 = oy0 + span * 0.7, b1 = oy0 + span;
+      const fb = ctx.createLinearGradient(0, b0, 0, b1);
+      fb.addColorStop(0, 'rgba(0,0,0,1)'); fb.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fb; ctx.fillRect(0, 0, W, H);
+      const fr = ctx.createLinearGradient(W - 70, 0, W, 0);
+      fr.addColorStop(0, 'rgba(0,0,0,1)'); fr.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fr; ctx.fillRect(0, 0, W, H);
+    }
+    ctx.restore();
+    if (!reduce) {
+      if (flick > 0) flick--;
+      else if (Math.random() < 0.002) { flick = 5; glitchY = H * (0.15 + Math.random() * 0.6); glitchH = 3 + Math.random() * 10; glitchDx = (Math.random() < 0.5 ? -1 : 1) * (2 + Math.random() * 5); }
+      if (flick > 0) { try { ctx.drawImage(cv, 0, glitchY * dpr, W * dpr, glitchH * dpr, glitchDx, glitchY, W, glitchH); } catch (e) {} }
+    }
+  }
   function holo() {
     const portrait = !!shapes[shapeIdx].ascii, m = Math.min(W, H * 1.2) * 0.72;
     const span = PORTRAIT.length * cellH, oy0 = (H - span) / 2;
@@ -1198,8 +1293,9 @@ body::before{content:none}
 
     // 4. bloom: the image shrunk and stretched back, added on top, so every bright dot glows into its neighbours
     const bw = Math.max(1, Math.round(W / 7)), bh = Math.max(1, Math.round(H / 7));
-    if (bl.width !== bw || bl.height !== bh) { bl.width = bw; bl.height = bh; }
-    blx.clearRect(0, 0, bw, bh); blx.imageSmoothingEnabled = true; blx.drawImage(cv, 0, 0, bw, bh);
+    if (bl.width !== bw || bl.height !== bh) { bl.width = bw; bl.height = bh; bloomAge = 99; }
+    // copying the canvas is the costliest step here; phones reuse the glow for a few frames
+    if (!lite || ++bloomAge >= 4) { bloomAge = 0; blx.clearRect(0, 0, bw, bh); blx.imageSmoothingEnabled = true; blx.drawImage(cv, 0, 0, bw, bh); }
     ctx.save();
     ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 0.55; ctx.imageSmoothingEnabled = true;
     ctx.drawImage(bl, 0, 0, W, H);
@@ -1271,49 +1367,56 @@ body::before{content:none}
     }
   }
   const size = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, lite ? 1.5 : 2);
     const nw = cv.clientWidth, nh = cv.clientHeight;
     if (!nw || !nh) return;
     const first = !W;
     W = nw; H = nh;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (first) build(); else setShape(shapeIdx);
+    if (first) build(); else setShapeRaw(shapeIdx);
     if (reduce) { parts.forEach(p => { p.x = p.tx; p.y = p.ty; }); frame(); }
   };
   const sro = new ResizeObserver(size);
   sro.observe(cv);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (W) setShape(shapeIdx); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (W) setShapeRaw(shapeIdx); });
   const wrapEl = document.getElementById('sphwrap');
   wrapEl.addEventListener('pointermove', e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; });
   wrapEl.addEventListener('pointerleave', () => { mx = my = -1e4; });
-  const next = () => {
-    setShape((shapeIdx + 1) % shapes.length); timerShape = 0;
-    parts.forEach(p => { p.vx += (Math.random() - 0.5) * 14; p.vy += (Math.random() - 0.5) * 14; });
+  const next = i => {
+    setShape(typeof i === 'number' ? i : (shapeIdx + 1) % shapes.length); timerShape = 0;
+    parts.forEach(p => { p.vx += (Math.random() - 0.5) * 7; p.vy += (Math.random() - 0.5) * 7; });
     if (reduce) { parts.forEach(p => { p.x = p.tx; p.y = p.ty; }); frame(); }
   };
-  wrapEl.addEventListener('click', next);
+  wrapEl.addEventListener('click', () => next());
   wrapEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
   let heroVis = true;
   const heroIO = new IntersectionObserver(es => { heroVis = es[0].isIntersecting; });
   heroIO.observe(cv);
-  const loop = () => {
-    if (!heroVis) { requestAnimationFrame(loop); return; }
-    t++; timerShape++;
+  let odd = false;
+  const step = () => {
+    t++;
+    if (mx < -1e3) timerShape++; // the timer waits while a pointer is over the figure
+    if (passT < PASS) passT++;
     if (shapes[shapeIdx].d3) { yaw += 0.006; project3(false); }
     if (timerShape > (shapes[shapeIdx].ascii ? 520 : 300)) next();
     const R = Math.min(W, H) * 0.16, R2 = R * R;
     for (const p of parts) {
       if (p.dust) { p.ty -= 0.25; p.tx += Math.sin(t * 0.01 + p.lv) * 0.2; if (p.ty < 0) { p.ty = H * 0.55; p.y = p.ty; } }
-      if (p.delay > 0) { p.delay--; } else { p.vx += (p.tx - p.x) * 0.012; p.vy += (p.ty - p.y) * 0.012; }
+      if (p.delay > 0) { p.delay--; if (p.delay <= 0 && passT < PASS) { p.vx += (p.tx - p.x) * 0.13; p.vy += (p.ty - p.y) * 0.13; } } // the scan line reaches it: it snaps towards its place
+      else { p.vx += (p.tx - p.x) * 0.012; p.vy += (p.ty - p.y) * 0.012; }
       const dx = p.x - mx, dy = p.y - my, d2 = dx * dx + dy * dy;
       if (d2 < R2) { const f = (1 - d2 / R2) * 2.4 / Math.sqrt(d2 + 1); p.vx += dx * f; p.vy += dy * f; }
       if (!shapes[shapeIdx].ascii && !shapes[shapeIdx].d3) p.vx += Math.sin(t * 0.02 + p.ty * 0.05) * 0.03;
       p.vx *= 0.86; p.vy *= 0.86;
       p.x += p.vx; p.y += p.vy;
     }
-    frame();
+  };
+  const loop = () => {
     requestAnimationFrame(loop);
+    if (!heroVis || document.hidden) return;
+    if (lite) { odd = !odd; if (odd) return; step(); step(); } else step();
+    frame();
   };
   if (!reduce) requestAnimationFrame(loop);
 
@@ -1786,7 +1889,7 @@ body::before{content:none}
     select(0);
     const ploop = now => {
       const dt = now - last; last = now;
-      if (pvis && PW) {
+      if (pvis && PW && !sviz.classList.contains('has-shots')) {
         if (!reduce) pdraw(false);
         if (!paused && !userPicked && !reduce) {
           elapsed += dt;
@@ -1902,6 +2005,8 @@ body::before{content:none}
       if (c) return Promise.resolve(c);
       return fetch(url, {headers: {Accept: 'application/vnd.github+json'}}).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => { keep(key, d); return d; });
     };
+    // load only when the section or the footer comes near, so the first screen does not wait on GitHub
+    const loadGH = () => {
     get('gh-repos', `https://api.github.com/users/${USER}/repos?sort=pushed&per_page=30`).then(all => {
       const rows = (Array.isArray(all) ? all : []).filter(r => !r.fork && !r.archived).slice(0, 6);
       if (!rows.length) return;
@@ -1912,6 +2017,9 @@ body::before{content:none}
       const iso = c && c[0] && c[0].commit && c[0].commit.committer && c[0].commit.committer.date;
       if (iso) upd.textContent = ', last updated ' + new Date(iso).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'}) + '.';
     }).catch(() => {});
+    };
+    const ghIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ghIO.disconnect(); loadGH(); } }, {rootMargin: '800px 0px'});
+    ghIO.observe(list); ghIO.observe(upd);
   }
 
 
@@ -2025,6 +2133,7 @@ body::before{content:none}
       fx.globalAlpha = 1;
     };
     new ResizeObserver(fsize).observe(fc);
+    addEventListener('ak-theme', () => fdraw());
     new IntersectionObserver(es => { fvis = es[0].isIntersecting; }).observe(fc);
     fc.parentElement.addEventListener('pointermove', e => { const b = fc.getBoundingClientRect(); fmx = e.clientX - b.left; fmy = e.clientY - b.top; if (reduce) fdraw(); });
     fc.parentElement.addEventListener('pointerleave', () => { fmx = fmy = -1e4; if (reduce) fdraw(); });
@@ -2113,6 +2222,7 @@ body::before{content:none}
       ['Do', 'Morph the hero', () => { go('#top')(); setTimeout(next, 400); }, 'next shape'],
       ['Do', 'Copy my email', () => document.getElementById('copy').click(), 'clipboard'],
       ['Do', 'Open resume', () => window.open(RESUME_URL, '_blank', 'noopener'), 'PDF'],
+      ['Do', 'Switch light or dark theme', () => window.akSetTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'), 'Theme'],
       ['Do', 'Open GitHub', () => window.open('https://github.com/24f1002066', '_blank', 'noopener'), 'github.com'],
       ['Do', 'Open LinkedIn', () => window.open('https://www.linkedin.com/in/natkhaatbalak', '_blank', 'noopener'), 'linkedin.com']
     ];
