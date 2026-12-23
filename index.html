@@ -328,6 +328,13 @@ html.lock,html.lock body{overflow:clip}
 .pf path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 6.5;opacity:.65;transition:opacity .25s}
 .pf.sel path{opacity:.09}
 .pf.sel path.on{opacity:1;stroke-width:3.8;animation:thread .5s linear infinite}
+.scr{display:grid;margin-top:52px}
+.scr .im{grid-area:1/1;display:block;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s .28s}
+.scr .im.on{opacity:1;visibility:visible;transition:opacity .28s ease}
+.scr img{display:block;width:100%;height:auto}
+.scr a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+@media(max-width:700px){.scr{margin-top:34px}.scr img{aspect-ratio:39/56}}
+@media(prefers-reduced-motion:reduce){.scr .im,.scr .im.on{transition:none}}
 /* study villa */
 .sv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
 .sv a.im,.rr a.im{display:block}
@@ -426,12 +433,13 @@ html.lock,html.lock body{overflow:clip}
   <div class="wrap">
     <div class="head"><h2 class="mph" tabindex="0" aria-label="Things I built"><span class="en" aria-hidden="true">Things I built</span><span class="hi" aria-hidden="true" lang="hi">निर्माण</span></h2></div>
     <article class="pj">
-      <div class="ppt"><h3>Placement drive portal</h3><div class="tx"><p>Three kinds of user, one database. Pick one.</p><p class="mk">Flask, Jinja2, SQLite</p></div></div>
+      <div class="ppt"><h3>Job Khojo</h3><div class="tx"><p>A campus placement portal. Pick who is logging in and see their screen.</p><p class="mk">Flask, Jinja2, SQLite. Screens use made-up data.</p></div></div>
       <div class="pf" id="pf"><svg aria-hidden="true"></svg>
         <div><h4>Who logs in</h4><button type="button" class="n" data-n="co" aria-pressed="false">Company</button><button type="button" class="n" data-n="st" aria-pressed="false">Student</button><button type="button" class="n" data-n="ad" aria-pressed="false">Admin</button></div>
-        <div><h4>What they do</h4><p class="n" data-n="post">Post a drive</p><p class="n" data-n="apply">Apply to a drive</p><p class="n" data-n="run">Run the process</p></div>
-        <div><h4>What it touches</h4><p class="n" data-n="cd">Company details</p><p class="n" data-n="ja">Job applications</p><p class="n" data-n="sp">Student profiles</p></div>
+        <div><h4>What they do</h4><p class="n" data-n="post">Post and select</p><p class="n" data-n="apply">Apply and track</p><p class="n" data-n="run">Approve and block</p></div>
+        <div><h4>What it touches</h4><p class="n" data-n="cd">Placement drives</p><p class="n" data-n="ja">Applications</p><p class="n" data-n="sp">Student profiles</p></div>
       </div>
+      <div class="scr" id="scr"><a class="im on" data-s="st" href="images/jobkhojo-student.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-student-phone.jpg"><img src="images/jobkhojo-student.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What a student sees: open drives pinned to a green notice board, each with an Apply button"></picture></a><a class="im" data-s="co" href="images/jobkhojo-company.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-company-phone.jpg"><img src="images/jobkhojo-company.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What a company sees: the students who applied to each drive, with Select and Reject"></picture></a><a class="im" data-s="ad" href="images/jobkhojo-admin.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-admin-phone.jpg"><img src="images/jobkhojo-admin.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What the admin sees: companies and drives waiting for approval"></picture></a></div>
     </article>
     <article class="pj sv">
       <a class="im a" href="images/studyvilla-home.jpg" target="_blank" rel="noopener"><img src="images/studyvilla-home.jpg" width="1280" height="610" loading="lazy" decoding="async" alt="The Study Villa home page with a live seat map"></a>
@@ -2102,7 +2110,7 @@ html{scroll-padding-top:72px}
   // Placement portal: each role's path, from login to the data it touches
   {
     const pf = document.getElementById('pf'), svg = pf.querySelector('svg'), get = n => pf.querySelector(`[data-n="${n}"]`);
-    const L = [['co', 'post', 'co'], ['post', 'cd', 'co'], ['st', 'apply', 'st'], ['apply', 'ja', 'st'], ['apply', 'sp', 'st'], ['ad', 'run', 'ad'], ['run', 'cd', 'ad'], ['run', 'ja', 'ad'], ['run', 'sp', 'ad']];
+    const L = [['co', 'post', 'co'], ['post', 'cd', 'co'], ['post', 'ja', 'co'], ['st', 'apply', 'st'], ['apply', 'ja', 'st'], ['apply', 'sp', 'st'], ['ad', 'run', 'ad'], ['run', 'cd', 'ad'], ['run', 'ja', 'ad'], ['run', 'sp', 'ad']];
     const TINT = {co: 'var(--peach)', st: 'var(--acc)', ad: 'var(--ice)'};
     const ps = L.map(l => { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.style.stroke = TINT[l[2]]; svg.appendChild(p); return p; });
     const range = document.createRange();
@@ -2121,6 +2129,7 @@ html{scroll-padding-top:72px}
     let lock = null;
     const show = role => {
       pf.classList.toggle('sel', !!role);
+      if (role) document.querySelectorAll('#scr .im').forEach(a => a.classList.toggle('on', a.dataset.s === role));
       const on = new Set(); L.forEach((l, i) => { const hit = l[2] === role; ps[i].classList.toggle('on', hit); if (hit) { on.add(l[0]); on.add(l[1]); } });
       pf.querySelectorAll('.n').forEach(n => n.classList.toggle('on', on.has(n.dataset.n)));
     };
@@ -2438,9 +2447,9 @@ html{scroll-padding-top:72px}
       ['Ca', 'Calculus', 'ma', 'var(--peach)', 'B.Sc. Mathematics at SBSSPSJ College'],
       ['Ht', 'HTML / CSS', 'web', 'var(--acc)', 'The Study Villa, RankRush and this page'],
       ['Js', 'JavaScript', 'web', 'var(--acc)', 'The Study Villa, RankRush and the effects on this page'],
-      ['Fl', 'Flask', 'web', 'var(--acc)', 'The MAD-1 placement drive portal'],
-      ['Jj', 'Jinja2', 'web', 'var(--acc)', 'Templates in the MAD-1 placement portal'],
-      ['Sq', 'SQL', 'web', 'var(--acc)', 'The SQLite database behind the MAD-1 portal'],
+      ['Fl', 'Flask', 'web', 'var(--acc)', 'Job Khojo, my MAD-1 placement portal'],
+      ['Jj', 'Jinja2', 'web', 'var(--acc)', 'Templates in Job Khojo'],
+      ['Sq', 'SQL', 'web', 'var(--acc)', 'The SQLite database behind Job Khojo'],
       ['Vu', 'Vue.js', 'web', 'var(--acc)', 'Part of the IIT Madras app development track'],
       ['Jv', 'Java', 'wf', 'var(--ice)', 'Programming Concepts using Java, an IIT Madras diploma course'],
       ['Gt', 'Git', 'wf', 'var(--ice)', 'Version control for every project'],
@@ -2450,7 +2459,7 @@ html{scroll-padding-top:72px}
     ];
     const AREAS = [['ml', 'Data and ML'], ['ma', 'Mathematics'], ['web', 'Web'], ['wf', 'Workflow']];
     const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-    const PL = [['kg', 'Kaggle MLP project'], ['mad', 'Placement drive portal'], ['sv', 'The Study Villa'], ['rr', 'RankRush'], ['site', 'This portfolio'], ['iitm', 'IIT Madras courses'], ['bsc', 'B.Sc. Mathematics']];
+    const PL = [['kg', 'Kaggle MLP project'], ['mad', 'Job Khojo'], ['sv', 'The Study Villa'], ['rr', 'RankRush'], ['site', 'This portfolio'], ['iitm', 'IIT Madras courses'], ['bsc', 'B.Sc. Mathematics']];
     const U = {Python: ['kg', 'mad', 'iitm'], pandas: ['kg'], NumPy: ['kg'], 'scikit-learn': ['kg', 'iitm'], Matplotlib: ['kg'], Kaggle: ['kg', 'iitm'],
       Statistics: ['iitm'], Probability: ['bsc', 'iitm'], 'Linear algebra': ['bsc'], Calculus: ['bsc'],
       'HTML / CSS': ['sv', 'rr', 'site'], JavaScript: ['sv', 'rr', 'site'], Flask: ['mad'], Jinja2: ['mad'], SQL: ['mad'], 'Vue.js': ['iitm'],
