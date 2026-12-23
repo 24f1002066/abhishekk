@@ -139,7 +139,7 @@ html.lock,html.lock body{overflow:clip}
 <div class="mnav" id="mnav" aria-hidden="true">
   <nav aria-label="Mobile">
     <a href="#work">Work<small lang="hi">कर्म</small></a>
-    <a href="#apps">Apps<small lang="hi">निर्माण</small></a>
+    <a href="#jobkhojo">Apps<small lang="hi">निर्माण</small></a>
     <a href="#skills">Toolkit<small lang="hi">अस्त्र-शस्त्र</small></a>
     <a href="#journey">Journey<small lang="hi">सफ़रनामा</small></a>
     <a href="#about">About<small lang="hi">कोड से परे</small></a>
@@ -154,7 +154,7 @@ html.lock,html.lock body{overflow:clip}
   <canvas id="nth" aria-hidden="true"></canvas>
   <div class="bar">
     <a class="logo" href="#top" aria-label="Abhishek Yadav, back to top"><svg class="akm" viewBox="-6 -4 132 92" aria-hidden="true"><defs><linearGradient id="akg1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="84"><stop offset="0" stop-color="#ffb38a"/><stop offset=".5" stop-color="#ff4a1c"/><stop offset="1" stop-color="#c72d08"/></linearGradient></defs><g stroke="url(#akg1)"><path pathLength="1" stroke-width="8" d="M15 77 C20 55 28 30 35 7"/><path pathLength="1" stroke-width="5" d="M35 7 C42 30 48 52 55 77"/><path pathLength="1" stroke-width="4" d="M55 77 C38 68 20 58 4 46 C30 43 52 43 72 44"/><path pathLength="1" stroke-width="8" d="M72 8 C72 30 72 55 72 79"/><path pathLength="1" stroke-width="5" d="M104 10 C93 22 83 33 73 44 C84 55 95 66 104 79"/></g></svg></a>
-    <div class="links" id="links"><a href="#work">Work</a><a href="#apps">Apps</a><a href="#skills">Toolkit</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+    <div class="links" id="links"><a href="#work">Work</a><a href="#jobkhojo">Apps</a><a href="#skills">Toolkit</a><a href="#journey">Journey</a><a href="#about">About</a><a href="#contact">Contact</a></div>
     <span class="nnow" id="nnow" aria-hidden="true"></span>
     <div class="nact"><button class="kbtn" type="button" id="kbtn" aria-label="Open command menu">⌘K</button><button class="thm" type="button" id="thm" aria-label="Switch to light theme" aria-pressed="false"><svg class="sm" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="smk"><rect width="24" height="24" fill="#fff"/><circle class="bite" cx="24" cy="3" r="7.5" fill="#000"/></mask></defs><circle class="orb" cx="12" cy="12" r="5" mask="url(#smk)"/><g class="rays"><circle cx="21.60" cy="12.00" r="1.35"/><circle cx="18.79" cy="18.79" r="1.35"/><circle cx="12.00" cy="21.60" r="1.35"/><circle cx="5.21" cy="18.79" r="1.35"/><circle cx="2.40" cy="12.00" r="1.35"/><circle cx="5.21" cy="5.21" r="1.35"/><circle cx="12.00" cy="2.40" r="1.35"/><circle cx="18.79" cy="5.21" r="1.35"/></g></svg></button>
     <a class="nres rz" href="https://drive.google.com/file/d/15YsL6CGm6FG8MJoWVq-34iVjr0UBDoWI/view?usp=sharing" target="_blank" rel="noopener">Resume</a>
@@ -328,13 +328,37 @@ html.lock,html.lock body{overflow:clip}
 .pf path{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:0 6.5;opacity:.65;transition:opacity .25s}
 .pf.sel path{opacity:.09}
 .pf.sel path.on{opacity:1;stroke-width:3.8;animation:thread .5s linear infinite}
-.scr{display:grid;margin-top:52px}
-.scr .im{grid-area:1/1;display:block;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s .28s}
-.scr .im.on{opacity:1;visibility:visible;transition:opacity .28s ease}
-.scr img{display:block;width:100%;height:auto}
-.scr a:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
-@media(max-width:700px){.scr{margin-top:34px}.scr img{aspect-ratio:39/56}}
-@media(prefers-reduced-motion:reduce){.scr .im,.scr .im.on{transition:none}}
+.jk .wrap{max-width:1320px}
+.jkt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:40px clamp(32px,6vw,96px);align-items:center}
+.jk h2{font-size:clamp(46px,7vw,100px);line-height:.98;letter-spacing:-.045em;margin:0 0 24px}
+.jk .kgt p{max-width:44ch}.jk .kgt .mk{margin-top:18px;font-size:15px;color:var(--soft)}
+.kf .d3,.kf .d8{background:radial-gradient(circle,var(--acc) 38%,transparent 42%) 0 0/var(--s) var(--s);width:calc(var(--s)*4);--s:14px}
+.kf .d3{width:42px;height:14px}.kf .d8{width:112px;height:14px}
+.film{margin:clamp(44px,6vw,84px) auto 0;max-width:max(640px,calc((100vh - 220px)*1.73))}
+.fh{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:18px}
+.fh h3{font-size:clamp(22px,2.3vw,32px);line-height:1.1}
+.fp{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ink);font:600 16px var(--f-text);text-decoration:underline 2px var(--acc);text-underline-offset:6px;cursor:pointer}
+.fp:focus-visible,.film li button:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.fs{position:relative;overflow:hidden;aspect-ratio:1280/740;background:#fff}
+.fs picture{position:absolute;inset:0;visibility:hidden}.fs picture.on{visibility:visible}
+.fs img,.fs canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fs canvas{visibility:hidden}
+.ptr{position:absolute;left:0;top:0;width:clamp(22px,2.3vw,32px);overflow:visible;opacity:0;will-change:transform;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.ptr path{fill:#101214;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.jkr{position:absolute;width:0;height:0;opacity:0;border-radius:6px;pointer-events:none}
+.jkr.tap{animation:jktap .5s ease-out}
+.jkr.found{opacity:1;outline:3px solid #ff4a1c;outline-offset:7px;animation:jkfound .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes jktap{0%{opacity:1;box-shadow:0 0 0 0 rgba(255,74,28,.75)}100%{opacity:1;box-shadow:0 0 0 34px rgba(255,74,28,0)}}
+@keyframes jkfound{0%{opacity:0;outline-offset:34px}100%{opacity:1;outline-offset:7px}}
+.film ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin:18px 0 0;padding:0}
+.film li button{display:block;width:100%;min-height:44px;padding:6px 0;border:0;background:none;color:var(--soft);font:500 clamp(15px,1.25vw,18px)/1.3 var(--f-text);text-align:left;cursor:pointer;transition:color .2s}
+.film li button:hover,.film li [aria-current]{color:var(--ink)}
+.film li i{display:block;height:6px;margin-bottom:12px;background:radial-gradient(circle,var(--grey-2) 1.7px,transparent 2.1px) 0 50%/8px 6px repeat-x}
+.film li b{display:block;height:6px;width:100%;clip-path:inset(0 calc(100% - var(--p,0)*100%) 0 0);background:radial-gradient(circle,var(--acc) 2.4px,transparent 2.8px) 0 50%/8px 6px repeat-x}
+.fn2{margin:16px 0 0;font-size:15px;color:var(--soft)}
+@media(max-width:1000px){.jkt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.film{max-width:none}.jk .pf{display:none}.fs{aspect-ratio:390/560}.film ol{gap:8px;padding-bottom:34px;position:relative}.film li button{min-height:44px}.film li span{position:absolute;left:0;right:0;bottom:0;visibility:hidden;font-size:17px;font-weight:600}.film li [aria-current] span{visibility:visible}.fn2{margin-top:8px}}
+@media print{.fp,.ptr,.fs canvas{display:none}}
 /* study villa */
 .sv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}
 .sv a.im,.rr a.im{display:block}
@@ -427,20 +451,36 @@ html.lock,html.lock body{overflow:clip}
   </div>
 </section>
 
-<a class="brg" href="#apps"><span>Can he ship things too?</span><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg></a>
+<a class="brg" href="#jobkhojo"><span>Can he ship things too?</span><canvas aria-hidden="true"></canvas><svg aria-hidden="true"></svg></a>
 
-<section class="band apps" id="apps">
+<section class="band jk" id="jobkhojo" aria-labelledby="jkh">
   <div class="wrap">
-    <div class="head"><h2 class="mph" tabindex="0" aria-label="Things I built"><span class="en" aria-hidden="true">Things I built</span><span class="hi" aria-hidden="true" lang="hi">निर्माण</span></h2></div>
-    <article class="pj">
-      <div class="ppt"><h3>Job Khojo</h3><div class="tx"><p>A campus placement portal, built as my project for Modern Application Development I (MAD-1) at IIT Madras. Pick who is logging in and see their screen.</p><p class="mk">Flask, Jinja2, SQLite. Screens use made-up data.</p></div></div>
+    <div class="jkt">
+      <div class="kgt">
+        <h2 id="jkh">Job Khojo</h2>
+        <p>A campus placement portal where companies hire, students apply and an admin keeps it in order. My project for Modern Application Development I (MAD&#8209;1) at IIT Madras.</p>
+        <dl class="kf"><div><dt>kinds of login</dt><dd>3</dd><i class="d3" aria-hidden="true"></i></div><div><dt>database tables</dt><dd>8</dd><i class="d8" aria-hidden="true"></i></div></dl>
+        <p class="kl"><a class="lnk" href="https://github.com/24f1002066/jobkhojo" target="_blank" rel="noopener">See the code</a></p>
+        <p class="mk">Python, Flask, SQLAlchemy, SQLite, Jinja2, Bootstrap</p>
+      </div>
       <div class="pf" id="pf"><svg aria-hidden="true"></svg>
         <div><h4>Who logs in</h4><button type="button" class="n" data-n="co" aria-pressed="false">Company</button><button type="button" class="n" data-n="st" aria-pressed="false">Student</button><button type="button" class="n" data-n="ad" aria-pressed="false">Admin</button></div>
         <div><h4>What they do</h4><p class="n" data-n="post">Post and select</p><p class="n" data-n="apply">Apply and track</p><p class="n" data-n="run">Approve and block</p></div>
         <div><h4>What it touches</h4><p class="n" data-n="cd">Placement drives</p><p class="n" data-n="ja">Applications</p><p class="n" data-n="sp">Student profiles</p></div>
       </div>
-      <div class="scr" id="scr"><a class="im on" data-s="st" href="images/jobkhojo-student.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-student-phone.jpg"><img src="images/jobkhojo-student.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What a student sees: a list of open drives, each with an Apply button, next to their profile"></picture></a><a class="im" data-s="co" href="images/jobkhojo-company.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-company-phone.jpg"><img src="images/jobkhojo-company.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What a company sees: the students who applied to each drive, with Select and Reject"></picture></a><a class="im" data-s="ad" href="images/jobkhojo-admin.jpg" target="_blank" rel="noopener"><picture><source media="(max-width:700px)" srcset="images/jobkhojo-admin-phone.jpg"><img src="images/jobkhojo-admin.jpg" width="1600" height="925" loading="lazy" decoding="async" alt="What the admin sees: companies and drives waiting for approval"></picture></a></div>
-    </article>
+    </div>
+    <div class="film" id="film">
+      <div class="fh"><h3>Follow one application</h3><button type="button" class="fp" aria-pressed="false">Pause</button></div>
+      <div class="fs"><picture class=on><source media="(max-width:700px)" srcset="images/jk-1-phone.jpg"><img src="images/jk-1.jpg" width="1600" height="925" loading="lazy" decoding="sync" alt="The company fills in the form and sends the drive for approval"></picture><picture><source media="(max-width:700px)" srcset="images/jk-2-phone.jpg"><img src="images/jk-2.jpg" width="1600" height="925" loading="lazy" decoding="sync" alt="The admin dashboard, with the new drive waiting for approval"></picture><picture><source media="(max-width:700px)" srcset="images/jk-3-phone.jpg"><img src="images/jk-3.jpg" width="1600" height="925" loading="lazy" decoding="sync" alt="The student sees the new drive in the list of open drives"></picture><picture><source media="(max-width:700px)" srcset="images/jk-4-phone.jpg"><img src="images/jk-4.jpg" width="1600" height="925" loading="lazy" decoding="sync" alt="The company sees the new applicant and can select or reject"></picture><picture><source media="(max-width:700px)" srcset="images/jk-5-phone.jpg"><img src="images/jk-5.jpg" width="1600" height="925" loading="lazy" decoding="sync" alt="The student sees Selected next to the application"></picture><canvas aria-hidden="true"></canvas><i class="jkr" aria-hidden="true"></i><svg class="ptr" viewBox="0 0 24 30" aria-hidden="true"><path d="M3 2v21l5.4-5 3.8 8.6 4-1.8-3.8-8.4H20z"/></svg></div>
+      <ol><li><button type="button" aria-current=step><i aria-hidden="true"><b></b></i><span>Company posts a drive</span></button></li><li><button type="button"><i aria-hidden="true"><b></b></i><span>Admin approves it</span></button></li><li><button type="button"><i aria-hidden="true"><b></b></i><span>Student applies</span></button></li><li><button type="button"><i aria-hidden="true"><b></b></i><span>Company selects</span></button></li><li><button type="button"><i aria-hidden="true"><b></b></i><span>Student gets the result</span></button></li></ol>
+      <p class="fn2">Real screens from the app, with made-up names.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band apps" id="apps">
+  <div class="wrap">
+    <div class="head"><h2 class="mph" tabindex="0" aria-label="Things I built"><span class="en" aria-hidden="true">Things I built</span><span class="hi" aria-hidden="true" lang="hi">निर्माण</span></h2></div>
     <article class="pj sv">
       <a class="im a" href="images/studyvilla-home.jpg" target="_blank" rel="noopener"><img src="images/studyvilla-home.jpg" width="1280" height="610" loading="lazy" decoding="async" alt="The Study Villa home page with a live seat map"></a>
       <div class="tx"><h3>The Study Villa</h3><p>A library in Godda, with live seat booking and a 3D hall. I built all of it.</p><p><a class="lnk" href="https://studyvilla.site.je" target="_blank" rel="noopener">Visit studyvilla.site.je</a></p></div>
@@ -2129,7 +2169,6 @@ html{scroll-padding-top:72px}
     let lock = null;
     const show = role => {
       pf.classList.toggle('sel', !!role);
-      if (role) document.querySelectorAll('#scr .im').forEach(a => a.classList.toggle('on', a.dataset.s === role));
       const on = new Set(); L.forEach((l, i) => { const hit = l[2] === role; ps[i].classList.toggle('on', hit); if (hit) { on.add(l[0]); on.add(l[1]); } });
       pf.querySelectorAll('.n').forEach(n => n.classList.toggle('on', on.has(n.dataset.n)));
     };
@@ -2137,11 +2176,81 @@ html{scroll-padding-top:72px}
     bs.forEach(b => {
       b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(b.dataset.n); });
       b.addEventListener('focus', () => show(b.dataset.n));
-      b.addEventListener('click', () => { lock = lock === b.dataset.n ? null : b.dataset.n; bs.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.n === lock))); show(lock); });
+      b.addEventListener('click', () => { lock = lock === b.dataset.n ? null : b.dataset.n; bs.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.n === lock))); show(lock || window.akNow); if (lock) dispatchEvent(new CustomEvent('ak-role', {detail: lock})); });
     });
-    if (innerWidth <= 700) bs[1].click();
-    pf.addEventListener('pointerleave', () => show(lock));
-    pf.addEventListener('focusout', e => { if (!pf.contains(e.relatedTarget)) show(lock); });
+    window.akFree = () => { lock = null; bs.forEach(x => x.setAttribute('aria-pressed', 'false')); };
+    pf.addEventListener('pointerleave', () => show(lock || window.akNow));
+    pf.addEventListener('focusout', e => { if (!pf.contains(e.relatedTarget)) show(lock || window.akNow); });
+  }
+
+  // Job Khojo: one application, followed from the company's form to the student's result
+  {
+    const film = document.getElementById('film'), fs = film.querySelector('.fs'), cv = fs.querySelector('canvas'), g = cv.getContext('2d');
+    const pics = [...fs.querySelectorAll('picture')], tabs = [...film.querySelectorAll('li button')], ptr = fs.querySelector('.ptr'), ring = fs.querySelector('.jkr'), pb = film.querySelector('.fp');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // where to click on each screen: x, y, width and height in percent
+    const AT = {d: [[13.0, 96.7, 11.6, 5.1], [83.6, 60.9, 5.8, 4.5], [63.2, 81.9, 5.1, 5.1], [84.2, 91.3, 4.6, 4.5], [73.5, 55.8, 4.9, 3.2]], p: [[22.0, 85.5, 37.9, 6.8], [12.6, 75.2, 19.0, 6.0], [88.6, 75.8, 16.7, 6.8], [10.7, 75.7, 15.2, 6.0], [11.1, 74.3, 16.1, 4.3]]}, WHO = ['co', 'ad', 'st', 'co', 'st'], LEN = 3600, WAVE = 900;
+    const at = () => AT[innerWidth <= 700 ? 'p' : 'd'], ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    let k = 0, t = 0, last = 0, raf = 0, seen = false, held = false, wave = null, from = [62, 46], tapped = false, seq = 0;
+    const role = () => { window.akNow = WHO[k]; if (seen) window.akRoles(WHO[k]); };
+    const place = (x, y) => { ptr.style.transform = `translate(${x / 100 * fs.clientWidth - 3}px,${y / 100 * fs.clientHeight - 2}px)`; };
+    const mark = cls => { const [x, y, w, h] = at()[k]; ring.className = 'jkr'; Object.assign(ring.style, {left: x - w / 2 + '%', top: y - h * .55 + '%', width: w + '%', height: h + '%'}); void ring.offsetWidth; ring.classList.add(cls); };
+    const paint = () => tabs.forEach((b, i) => { b.style.setProperty('--p', i < k ? 1 : i === k ? Math.min(1, t / LEN) : 0); i === k ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); });
+    // a copy of a screen at the size of the frame; the canvas draws every screen, so nothing blinks between them
+    const copy = n => { const im = pics[n].querySelector('img'), o = document.createElement('canvas'), q = Math.min(devicePixelRatio || 1, 2); o.width = fs.clientWidth * q; o.height = fs.clientHeight * q; if (!im.complete || !im.naturalWidth || !o.width) return null; const c = o.getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(im, 0, 0, o.width, o.height); return o; };
+    let shown = null;
+    const full = o => { shown = o; if (!o) { cv.style.visibility = 'hidden'; return; } if (cv.width !== o.width || cv.height !== o.height) { cv.width = o.width; cv.height = o.height; } g.drawImage(o, 0, 0); cv.style.visibility = 'visible'; };
+    const land = n => { const o = wave ? wave.o : copy(n); pics.forEach((p, i) => p.classList.toggle('on', i === n)); wave = null; full(o); };
+    // the next screen arrives as dots that grow out from the click
+    const start = (n, ox, oy) => {
+      const w = fs.clientWidth, q = Math.min(devicePixelRatio || 1, 2), o = copy(n);
+      if (!shown) full(copy(pics.findIndex(p => p.classList.contains('on'))));
+      if (calm || !o || !shown) return land(n);
+      const s = Math.max(9, w / 84) * q, C = [], X = ox / 100 * o.width, Y = oy / 100 * o.height; let far = 1;
+      for (let y = s / 2; y < o.height + s; y += s) for (let x = s / 2; x < o.width + s; x += s) { const d = Math.hypot(x - X, y - Y); far = Math.max(far, d); C.push([x, y, d]); }
+      C.forEach(c => { c[2] /= far; }); g.fillStyle = g.createPattern(o, 'no-repeat');
+      wave = {n, C, s, o, t: 0};
+    };
+    const ripple = dt => {
+      wave.t += dt / WAVE; const e = wave.t * 1.45, s = wave.s; g.drawImage(shown, 0, 0); g.beginPath();
+      for (const [x, y, d] of wave.C) { const v = (e - d) / .45; if (v <= 0) continue; if (v >= 1) g.rect(x - s / 2 - .5, y - s / 2 - .5, s + 1, s + 1); else { const a = s * .72 * v; g.moveTo(x + a, y); g.arc(x, y, a, 0, 6.2832); } }
+      g.fill(); if (wave.t >= 1) land(wave.n);
+    };
+    const go = (n, ox = 50, oy = 50) => {
+      const my = ++seq, im = pics[n].querySelector('img'); im.loading = 'eager'; if (wave) land(wave.n);
+      from = [ox, oy]; k = n; t = 0; tapped = false; ring.className = 'jkr'; paint(); role();
+      const nx = pics[(n + 1) % 5].querySelector('img'); nx.loading = 'eager';
+      const run = () => { if (my === seq) { start(n, ox, oy); wake(); } };
+      (im.decode ? im.decode().then(run, run) : run());
+    };
+    const frame = now => {
+      const dt = Math.min(50, now - last); last = now; raf = 0;
+      if (wave) ripple(dt);
+      if (!held && !wave) {
+        t += dt; const [x, y] = at()[k], m = ease(Math.max(0, Math.min(1, (t - 700) / 1100)));
+        if (k < 4) {
+          ptr.style.opacity = 1; place(from[0] + (x - from[0]) * m, from[1] + (y - from[1]) * m + Math.sin(m * Math.PI) * -4);
+          if (t > 2150 && !tapped) { tapped = true; mark('tap'); }
+          if (t > 2500) { t = LEN; paint(); go(k + 1, x, y); }
+        } else {
+          ptr.style.opacity = 0; if (t > 350 && !tapped) { tapped = true; mark('found'); }
+          if (t > LEN) go(0);
+        }
+        tabs[k].style.setProperty('--p', Math.min(1, t / (k < 4 ? 2500 : LEN)));
+      }
+      wake();
+    };
+    const wake = () => { if (!raf && seen && !document.hidden && (wave || !held)) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const hold = v => { held = v; pb.textContent = v ? 'Play' : 'Pause'; if (v) { ptr.style.opacity = 0; if (k === 4) mark('found'); } wake(); };
+    pb.removeAttribute('aria-pressed');
+    pb.addEventListener('click', () => { if (held) { window.akFree(); if (k === 4) go(0); } hold(!held); });
+    tabs.forEach((b, i) => b.addEventListener('click', () => { window.akFree(); go(i); hold(true); tabs[i].style.setProperty('--p', 1); }));
+    addEventListener('ak-role', e => { const i = WHO.indexOf(e.detail); go(i); hold(true); tabs[i].style.setProperty('--p', 1); });
+    if (calm) { held = true; pb.hidden = true; }
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if (seen) { role(); wake(); } else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, {threshold: .3}).observe(fs);
+    document.addEventListener('visibilitychange', wake);
+    addEventListener('resize', () => { if (wave) land(wave.n); const n = k, im = pics[n].querySelector('img'), redo = () => { if (n === k && !wave && shown) full(copy(n)); }; if (im.decode) im.decode().then(redo, () => {}); if (ring.classList.contains('found')) mark('found'); });
+    paint();
   }
 
   // RankRush: a four-question answer sheet that marks itself
@@ -2805,10 +2914,6 @@ vec3 i=uL>.5?vec3(.16,.36,.58):mix(vec3(.34,.52,.66),vec3(.80,.91,1.),h);w=mix(w
       const find = document.getElementById('mxh'), box = document.getElementById('metric'); let mine = true;
       ['pointerdown', 'keydown'].forEach(n => box.addEventListener(n, () => { mine = false; }));
       meet(document.getElementById('mxd'), 45, () => { let t0 = 0; const run = now => { t0 = t0 || now; const q = (now - t0) / 4200; if (!mine) return; const v = q >= 1 ? 10 : 10 + 75 * Math.sin(Math.PI * Math.min(1, q)) ** 1.4; find.value = Math.round(v); find.dispatchEvent(new Event('input')); if (q < 1) requestAnimationFrame(run); }; setTimeout(() => requestAnimationFrame(run), 700); });
-      // the portal walks through its three users
-      const pf = document.getElementById('pf'); let free = true;
-      ['pointerdown', 'pointerenter', 'focusin'].forEach(n => pf.addEventListener(n, () => { free = false; }));
-      meet(pf, 45, () => ['co', 'st', 'ad', innerWidth <= 700 ? 'st' : null].forEach((x, i) => setTimeout(() => { if (free) window.akRoles(x); }, 900 + i * 1500)));
     }
 
     // the ending: lotus petals fall when the reader reaches the last line
@@ -2839,6 +2944,7 @@ vec3 i=uL>.5?vec3(.16,.36,.58):mix(vec3(.34,.52,.66),vec3(.80,.91,1.),h);w=mix(w
     const items = [
       ['Go to', 'Home', go('#top'), 'top'],
       ['Go to', 'Work', go('#work'), 'Kaggle competition'],
+      ['Go to', 'Job Khojo', go('#jobkhojo'), 'MAD-1 placement portal'],
       ['Go to', 'Things I built', go('#apps'), 'web apps'],
       ['Go to', 'Accuracy vs macro F1', go('#metric'), 'interactive'],
       ['Go to', 'Toolkit', go('#skills'), 'skills'],
