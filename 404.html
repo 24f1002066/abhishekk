@@ -1,41 +1,114 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found, Abhishek Yadav</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="This address on Abhishek Yadav's portfolio does not exist. The portfolio itself is one page.">
+<meta name="description" content="This page does not exist on Abhishek Yadav's portfolio.">
+<meta name="theme-color" content="#07080b">
+<script>try{if(localStorage.getItem('ak-theme')==='light'){document.documentElement.dataset.theme='light';document.querySelector('meta[name=theme-color]').content='#fae1d0'}}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-14%20-12%20148%20108%22%3E%3Crect%20x%3D%22-14%22%20y%3D%22-12%22%20width%3D%22148%22%20height%3D%22108%22%20rx%3D%2226%22%20fill%3D%22%230b0c10%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23ff4a1c%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20stroke-width%3D%2210%22%20d%3D%22M15%2077%20C20%2055%2028%2030%2035%207%22/%3E%3Cpath%20stroke-width%3D%227%22%20d%3D%22M35%207%20C42%2030%2048%2052%2055%2077%22/%3E%3Cpath%20stroke-width%3D%226%22%20d%3D%22M55%2077%20C38%2068%2020%2058%204%2046%20C30%2043%2052%2043%2072%2044%22/%3E%3Cpath%20stroke-width%3D%2210%22%20d%3D%22M72%208%20C72%2030%2072%2055%2072%2079%22/%3E%3Cpath%20stroke-width%3D%227%22%20d%3D%22M104%2010%20C93%2022%2083%2033%2073%2044%20C84%2055%2095%2066%20104%2079%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Noto+Sans+Devanagari:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · scope: component · genre: atmospheric · theme: custom (matches the portfolio) · job: return home · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V4 · weakest: S, a plain page by design */
-:root{color-scheme:dark;--bg:#07080b;--ink:#f2f0ee;--soft:#9a9fa8;--line:rgba(255,255,255,.09);--acc:#ff4a1c;--acc2:#ff8a5c;--on-acc:#0b0b0b}
+:root{color-scheme:dark;--bg:#07080b;--ink:#f2f0ee;--soft:#9a9fa8;--acc:#ff4a1c;--acc-hover:#ff8a5c;--on-acc:#0b0b0b}
+[data-theme="light"]{color-scheme:light;--bg:#fae1d0;--ink:#17181c;--soft:#6a4f43;--acc-hover:#e8441a}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);overflow-x:clip}
-body{min-height:100vh;display:grid;place-items:center;padding:32px max(5vw,16px);font:16px/1.6 "Instrument Sans",system-ui,sans-serif}
-main{width:min(100%,640px)}
-svg{width:64px;height:46px;overflow:visible}
-svg path{fill:none;stroke:var(--acc);stroke-linecap:round;stroke-linejoin:round}
-h1{text-wrap:balance;margin:28px 0 12px;font:800 clamp(34px,6vw,56px)/1.05 "Unbounded","Arial Black",sans-serif;letter-spacing:-.03em}
-p{margin:0;color:var(--soft);max-width:46ch}
-code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink)}
-a{transition:background-color .15s ease,transform .1s ease;display:inline-flex;align-items:center;min-height:44px;margin-top:28px;padding:0 20px;border-radius:99px;background:var(--acc);color:var(--on-acc);font-weight:600;text-decoration:none}
-a:hover{background:var(--acc2)}
-a:active{transform:translateY(1px)}
-a:focus-visible{outline:2px solid var(--acc2);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){a{transition:none}}
+html,body{margin:0;background:var(--bg);color:var(--ink);overflow-x:clip}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px max(5vw,20px);font:17px/1.6 "Instrument Sans",system-ui,sans-serif}
+main{width:min(100%,1060px);margin:auto}
+.mark{position:absolute;top:20px;left:max(5vw,20px);display:grid;place-items:center;width:56px;height:44px}
+.mark svg{width:44px;height:32px;overflow:visible}
+.mark path{fill:none;stroke:var(--acc);stroke-linecap:round;stroke-linejoin:round}
+canvas{display:block;width:100%;aspect-ratio:2.7;margin-top:36px;touch-action:pan-y}
+.row{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 56px;align-items:start;margin-top:28px}
+h1{margin:0;font:800 clamp(28px,4vw,46px)/1.08 "Unbounded","Arial Black",sans-serif;letter-spacing:-.03em;text-wrap:balance}
+p{margin:0;color:var(--soft);max-width:44ch}
+code{font:15px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;margin-top:22px}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:underline 2px;text-decoration-color:var(--acc);text-underline-offset:6px}
+nav .go{min-height:48px;padding:0 22px;border-radius:99px;background:var(--acc);color:var(--on-acc);text-decoration:none}
+nav .go:hover{background:var(--acc-hover)}
+nav .go:active{transform:translateY(1px)}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+nav .go:focus-visible{border-radius:99px}
+@media (max-width:760px){.row{grid-template-columns:1fr}canvas{margin-top:48px}}
 </style>
 </head>
 <body>
+<a class="mark" href="/abhishekk/" aria-label="Abhishek Yadav, home"><svg viewBox="-6 -4 132 92" aria-hidden="true"><path stroke-width="8" d="M15 77 C20 55 28 30 35 7"/><path stroke-width="5" d="M35 7 C42 30 48 52 55 77"/><path stroke-width="4" d="M55 77 C38 68 20 58 4 46 C30 43 52 43 72 44"/><path stroke-width="8" d="M72 8 C72 30 72 55 72 79"/><path stroke-width="5" d="M104 10 C93 22 83 33 73 44 C84 55 95 66 104 79"/></svg></a>
 <main>
-  <svg viewBox="-6 -4 132 92" aria-hidden="true"><path stroke-width="8" d="M15 77 C20 55 28 30 35 7"/><path stroke-width="5" d="M35 7 C42 30 48 52 55 77"/><path stroke-width="4" d="M55 77 C38 68 20 58 4 46 C30 43 52 43 72 44"/><path stroke-width="8" d="M72 8 C72 30 72 55 72 79"/><path stroke-width="5" d="M104 10 C93 22 83 33 73 44 C84 55 95 66 104 79"/></svg>
-  <h1>This page is not here</h1>
-  <p>Nothing lives at <code id="path">this address</code>. The portfolio is one page, so everything is on the home page.</p>
-  <a href="/abhishekk/">Go to the portfolio</a>
+  <canvas id="dots" role="img" aria-label="404, drawn in dots"></canvas>
+  <div class="row">
+    <h1>This page got lost</h1>
+    <div>
+      <p>There is nothing at <code id="path">this address</code>. My whole portfolio is on the home page.</p>
+      <nav aria-label="Ways back">
+        <a class="go" href="/abhishekk/">Go to the portfolio</a>
+        <a href="/abhishekk/#work">See my work</a>
+        <a href="/abhishekk/#contact">Contact me</a>
+      </nav>
+    </div>
+  </div>
 </main>
-<script>try{document.getElementById('path').textContent=location.pathname}catch(e){}</script>
+<script>
+try { document.getElementById('path').textContent = decodeURI(location.pathname); } catch (e) {}
+{
+  const cv = document.getElementById('dots'), g = cv.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const light = document.documentElement.dataset.theme === 'light';
+  const pal = light ? ['#ff4a1c', '#d93a10', '#b23309', '#8f2a08', '#3a1a10'] : ['#ff4a1c', '#ff4a1c', '#ff8a5c', '#ffb48f', '#ffe9d6'];
+  let D = [], W = 0, H = 0, R = 3, raf = 0, px = -999, py = -999, first = true;
+  const build = () => {
+    const r = cv.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 2);
+    if (!r.width || (r.width === W && !first)) return;
+    W = r.width; H = r.height; cv.width = W * q; cv.height = H * q; g.setTransform(q, 0, 0, q, 0, 0);
+    // draw "404" off screen, then keep one dot wherever there is ink
+    const o = document.createElement('canvas'); o.width = W; o.height = H;
+    const c = o.getContext('2d', {willReadFrequently: true});
+    let f = H; const font = () => { c.font = '800 ' + f + 'px Unbounded, "Arial Black", sans-serif'; };
+    font(); f *= Math.min(W * .97 / c.measureText('404').width, 1.25); font();
+    const m = c.measureText('404'), up = m.actualBoundingBoxAscent, dn = m.actualBoundingBoxDescent;
+    const x0 = 0, base = (H + up - dn) / 2, w4 = c.measureText('4').width, w40 = c.measureText('40').width;
+    c.fillText('404', x0, base);
+    const px4 = c.getImageData(0, 0, o.width, o.height).data, s = Math.max(5, W / 125);
+    R = s * .37; D = [];
+    for (let y = s / 2, k = 0; y < H; y += s * .866, k++) for (let x = s / 2 + (k % 2) * s / 2; x < W; x += s) {
+      if (px4[((y | 0) * o.width + (x | 0)) * 4 + 3] < 128) continue;
+      const lost = x > w4 && x < w40, far = first && !still && lost;
+      D.push({hx: x, hy: y, x: far ? Math.random() * W : x, y: far ? Math.random() * H : y, vx: 0, vy: 0, c: pal[Math.random() * pal.length | 0]});
+    }
+    first = false; draw(); wake();
+  };
+  const draw = () => {
+    g.clearRect(0, 0, W, H);
+    for (const col of new Set(pal)) {
+      g.fillStyle = col; g.beginPath();
+      for (const d of D) if (d.c === col) { g.moveTo(d.x + R, d.y); g.arc(d.x, d.y, R, 0, 6.2832); }
+      g.fill();
+    }
+  };
+  const step = () => {
+    let busy = false; const reach = Math.max(46, W * .085);
+    for (const d of D) {
+      const dx = d.x - px, dy = d.y - py, l = Math.hypot(dx, dy) || 1;
+      if (l < reach) { const p = (1 - l / reach) * 3.2; d.vx += dx / l * p; d.vy += dy / l * p; }
+      d.vx = (d.vx + (d.hx - d.x) * .02) * .86; d.vy = (d.vy + (d.hy - d.y) * .02) * .86;
+      d.x += d.vx; d.y += d.vy;
+      if (Math.abs(d.vx) + Math.abs(d.vy) > .02 || Math.abs(d.hx - d.x) > .3) busy = true;
+    }
+    draw(); raf = busy ? requestAnimationFrame(step) : 0;
+  };
+  const wake = () => { if (!raf && !still) raf = requestAnimationFrame(step); };
+  const at = e => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; wake(); };
+  const off = () => { px = py = -999; wake(); };
+  cv.addEventListener('pointermove', at); cv.addEventListener('pointerdown', at);
+  for (const t of ['pointerleave', 'pointerup', 'pointercancel']) cv.addEventListener(t, off);
+  addEventListener('resize', build);
+  const go = () => build();
+  Promise.race([document.fonts ? document.fonts.load('800 40px Unbounded', '404') : 0, new Promise(r => setTimeout(r, 1500))]).then(go, go);
+}
+</script>
 </body>
 </html>
