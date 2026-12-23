@@ -370,9 +370,9 @@ html.lock,html.lock body{overflow:clip}
       <figure><canvas id="kgc" role="img" aria-label="The number 134, drawn with 2,521 dots"></canvas><figcaption>My rank, drawn with one dot for each of the 2,521 participants</figcaption></figure>
       <div class="kgt">
         <h3>Kaggle ML competition</h3>
-        <p>Cleaned the data, built features and compared models in pandas and scikit-learn.</p>
+        <p>Predicting the price tier of 279,746 workspace listings, tested on operators the model had never seen.</p>
         <dl class="kf"><div><dt>submissions</dt><dd>56</dd><i class="d56" aria-hidden="true"></i></div><div><dt>best macro F1</dt><dd>0.72252</dd><i class="d72" aria-hidden="true"></i></div></dl>
-        <p><a class="lnk" href="#metric">Why macro F1?</a></p>
+        <p class="kl"><a class="lnk" href="https://github.com/24f1002066/mlp-kaggle-project" target="_blank" rel="noopener">See the notebook</a><a class="lnk" href="#metric">Why macro F1?</a></p>
       </div>
     </div>
   </div>
@@ -1270,6 +1270,7 @@ html{scroll-padding-top:72px}
 .jrn .hbb button{color:var(--ink)}.jrn .hbb button::after{clip-path:inset(0)}
 @media(max-width:860px){.jrn{margin-top:56px;overflow:hidden;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.bk2{width:158%;margin:22px 0 0 -66%}.jrn .hbb{justify-content:center;margin-top:8px}}
 @media(min-width:601px) and (max-width:860px){.bk2{width:100%;margin-left:0}}
+.kl{display:flex;flex-wrap:wrap;gap:8px 28px}
 </style>
 <script>
 {
@@ -2409,7 +2410,7 @@ html{scroll-padding-top:72px}
     // load only when the section or the footer comes near, so the first screen does not wait on GitHub
     const loadGH = () => {
     get('gh-repos', `https://api.github.com/users/${USER}/repos?sort=pushed&per_page=30`).then(all => {
-      const rows = (Array.isArray(all) ? all : []).filter(r => !r.fork && !r.archived).slice(0, 6);
+      const rows = (Array.isArray(all) ? all : []).filter(r => !r.fork && !r.archived && r.name !== USER).slice(0, 6);
       if (!rows.length) return;
       const now = Date.now(), t0 = Math.min(...rows.map(r => Date.parse(r.created_at) || now)), span = Math.max(1, now - t0), pc = iso => ((Date.parse(iso) - t0) / span * 100);
       const day = t => new Date(t).toLocaleDateString('en-IN', {month: 'short', year: 'numeric'});
