@@ -2530,7 +2530,7 @@ html{scroll-padding-top:72px}
     // load only when the section or the footer comes near, so the first screen does not wait on GitHub
     const loadGH = () => {
     get('gh-repos', `https://api.github.com/users/${USER}/repos?sort=pushed&per_page=30`).then(all => {
-      const rows = (Array.isArray(all) ? all : []).filter(r => !r.fork && !r.archived && r.name !== USER).slice(0, 6);
+      const rows = (Array.isArray(all) ? all : []).filter(r => !r.fork && !r.archived && r.name !== USER && r.name !== 'rankrush-share').slice(0, 6);
       if (!rows.length) return;
       const now = Date.now(), t0 = Math.min(...rows.map(r => Date.parse(r.created_at) || now)), span = Math.max(1, now - t0), pc = iso => ((Date.parse(iso) - t0) / span * 100);
       const day = t => new Date(t).toLocaleDateString('en-IN', {month: 'short', year: 'numeric'});
